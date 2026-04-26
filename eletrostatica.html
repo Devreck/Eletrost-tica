@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eletrostática — Guia Interativo de Física</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});initApp();">
+</script>
+<style>
+:root{
+  --bg:#07090f;--bg2:#0d1220;--bg3:#111927;
+  --card:#131c2e;--card2:#1a2540;
+  --b1:rgba(96,165,250,.1);--b2:rgba(96,165,250,.25);--b3:rgba(96,165,250,.4);
+  --acc:#60a5fa;--acc2:rgba(96,165,250,.08);
+  --pur:#a78bfa;--grn:#34d399;--org:#fb923c;--red:#f87171;
+  --t1:#f1f5f9;--t2:#94a3b8;--t3:#475569;
+  --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--t1);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;min-height:100vh;}
+
+/* ─── HEADER ─── */
+.hdr{position:sticky;top:0;z-index:200;background:rgba(7,9,15,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--b1);}
+.hdr-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:1.5rem;height:56px;padding:0 1.5rem;}
+.logo{display:flex;align-items:center;gap:.6rem;flex-shrink:0;}
+.logo-ic{width:30px;height:30px;background:var(--acc2);border:1px solid var(--b2);border-radius:7px;display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--acc);}
+.logo-tx{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;}
+.logo-tx span{color:var(--acc);}
+.tabs-nav{display:flex;overflow-x:auto;scrollbar-width:none;flex:1;}
+.tabs-nav::-webkit-scrollbar{display:none;}
+.t-btn{background:none;border:none;border-bottom:2px solid transparent;color:var(--t3);font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;padding:0 1rem;height:56px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s;}
+.t-btn:hover{color:var(--t2);}
+.t-btn.active{color:var(--acc);border-bottom-color:var(--acc);}
+
+/* ─── PAGES ─── */
+.page{display:none;}.page.active{display:block;}
+.wrap{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem;}
+@media(max-width:720px){.wrap{padding:1.5rem 1rem;}}
+
+/* ─── HERO ─── */
+.hero{margin-bottom:2.5rem;}
+.htag{display:inline-flex;align-items:center;gap:.4rem;background:var(--acc2);border:1px solid var(--b2);color:var(--acc);font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .7rem;border-radius:6px;margin-bottom:.85rem;}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:.7rem;}
+.hero h1 em{color:var(--acc);font-style:normal;}
+.hero p{font-size:.95rem;color:var(--t2);max-width:680px;line-height:1.8;}
+
+/* ─── SECTION TITLE ─── */
+.stitle{display:flex;align-items:center;gap:.75rem;margin:2.5rem 0 1.25rem;font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;color:var(--t1);}
+.stitle::after{content:'';flex:1;height:1px;background:var(--b1);}
+
+/* ─── GRIDS ─── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;}
+@media(max-width:700px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+
+/* ─── CARDS ─── */
+.card{background:var(--card);border:1px solid var(--b1);border-radius:13px;padding:1.4rem;}
+.card.ca{border-color:var(--b3);}
+.card.cp{border-color:rgba(167,139,250,.3);}
+.card.cg{border-color:rgba(52,211,153,.28);}
+.card.co{border-color:rgba(251,146,60,.28);}
+.clbl{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem;color:var(--t3);}
+.clbl.ca{color:var(--acc);}.clbl.cp{color:var(--pur);}.clbl.cg{color:var(--grn);}.clbl.co{color:var(--org);}
+.card h3{font-size:1rem;font-weight:500;color:var(--t1);margin-bottom:.45rem;}
+.card p,.card .prose{font-size:.88rem;color:var(--t2);line-height:1.75;}
+
+/* ─── EQUATION BOX ─── */
+.eqbox{background:var(--bg2);border:1px solid var(--b1);border-radius:10px;padding:1.2rem 1.5rem;margin:.85rem 0;overflow-x:auto;}
+.eqbox.big{background:rgba(96,165,250,.04);border-color:var(--b2);padding:1.4rem 2rem;}
+.eqbox.pur{background:rgba(167,139,250,.04);border-color:rgba(167,139,250,.28);}
+.eqbox.grn{background:rgba(52,211,153,.04);border-color:rgba(52,211,153,.28);}
+.eqdesc{font-size:.83rem;color:var(--t2);margin-top:.55rem;line-height:1.65;}
+
+/* ─── PROSE ─── */
+.prose{font-size:.93rem;color:var(--t2);line-height:1.82;}
+.prose strong{color:var(--t1);font-weight:500;}
+.prose p{margin-bottom:.75rem;}
+.prose ul{padding-left:1.2rem;margin:.4rem 0 .75rem;}
+.prose li{margin-bottom:.28rem;}
+.ba{color:var(--acc);font-weight:500;}.bp{color:var(--pur);font-weight:500;}
+.bg{color:var(--grn);font-weight:500;}.bo{color:var(--org);font-weight:500;}
+
+/* ─── ALERT ─── */
+.alert{border-radius:10px;padding:1rem 1.2rem;margin:.9rem 0;font-size:.87rem;line-height:1.72;color:var(--t2);}
+.alert.al{background:rgba(96,165,250,.05);border:1px solid rgba(96,165,250,.18);}
+.alert.al strong{color:var(--acc);}
+.alert.ap{background:rgba(167,139,250,.05);border:1px solid rgba(167,139,250,.18);}
+.alert.ap strong{color:var(--pur);}
+.alert.ag{background:rgba(52,211,153,.05);border:1px solid rgba(52,211,153,.18);}
+.alert.ag strong{color:var(--grn);}
+.alert.ao{background:rgba(251,146,60,.05);border:1px solid rgba(251,146,60,.18);}
+.alert.ao strong{color:var(--org);}
+
+/* ─── CASE TABS ─── */
+.cnavs{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem;}
+.cbtn{background:var(--card);border:1px solid var(--b1);border-radius:8px;color:var(--t2);font-size:.8rem;font-family:'DM Sans',sans-serif;padding:.38rem .85rem;cursor:pointer;transition:all .18s;}
+.cbtn:hover{border-color:var(--b2);color:var(--t1);}
+.cbtn.active{background:var(--acc2);border-color:var(--b3);color:var(--acc);}
+.cpanel{display:none;}.cpanel.active{display:block;}
+
+/* ─── SIMULATION ─── */
+.simwrap{background:var(--bg2);border:1px solid var(--b1);border-radius:13px;padding:1.2rem;margin:1.4rem 0;}
+.simtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem;}
+.simtitle{font-family:var(--mono);font-size:.66rem;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;}
+canvas{display:block;border-radius:8px;background:var(--bg);max-width:100%;}
+.simctrl{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.9rem;}
+.ctrl{flex:1;min-width:140px;}
+.ctlbl{display:flex;justify-content:space-between;font-size:.72rem;color:var(--t3);font-family:var(--mono);margin-bottom:.28rem;}
+.ctval{color:var(--acc);}
+input[type=range]{width:100%;accent-color:var(--acc);cursor:pointer;}
+
+/* ─── VAR TABLE ─── */
+.vtbl{width:100%;border-collapse:collapse;font-size:.84rem;margin:.85rem 0;}
+.vtbl th{text-align:left;padding:.45rem .7rem;border-bottom:1px solid var(--b1);color:var(--t3);font-size:.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;}
+.vtbl td{padding:.42rem .7rem;border-bottom:1px solid rgba(96,165,250,.04);color:var(--t2);vertical-align:top;}
+.vtbl td:first-child{font-family:var(--mono);font-size:.78rem;color:var(--acc);white-space:nowrap;}
+
+/* ─── CALCULATOR ─── */
+.calc{background:var(--card);border:1px solid var(--b1);border-radius:13px;padding:1.4rem;margin-top:1.4rem;}
+.calch{font-family:'Syne',sans-serif;font-size:.93rem;font-weight:700;color:var(--t1);margin-bottom:.9rem;}
+.calcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:.7rem;margin-bottom:.9rem;}
+.cfield label{display:block;font-size:.68rem;color:var(--t3);font-family:var(--mono);margin-bottom:.27rem;}
+.cfield input{width:100%;background:var(--bg);border:1px solid var(--b1);border-radius:8px;padding:.48rem .72rem;color:var(--t1);font-family:var(--mono);font-size:.83rem;outline:none;transition:border-color .2s;}
+.cfield input:focus{border-color:var(--acc);}
+.cbtn2{background:rgba(96,165,250,.09);border:1px solid var(--b2);color:var(--acc);border-radius:8px;padding:.52rem 1.4rem;font-family:'DM Sans',sans-serif;font-size:.86rem;font-weight:500;cursor:pointer;transition:background .2s;}
+.cbtn2:hover{background:rgba(96,165,250,.17);}
+.cres{margin-top:.7rem;background:var(--bg);border:1px solid var(--b1);border-radius:8px;padding:.72rem 1rem;font-family:var(--mono);font-size:.82rem;color:var(--grn);min-height:46px;white-space:pre-line;}
+
+/* ─── SUMMARY TABLE ─── */
+.stbl{width:100%;border-collapse:collapse;font-size:.84rem;}
+.stbl th{background:var(--card2);padding:.55rem .72rem;border:1px solid var(--b1);color:var(--t2);font-weight:500;text-align:center;font-size:.75rem;}
+.stbl td{padding:.55rem .72rem;border:1px solid var(--b1);color:var(--t2);vertical-align:middle;}
+.stbl td:first-child{font-family:var(--mono);font-size:.78rem;color:var(--acc);}
+
+/* ─── SIGN TABLE ─── */
+.signtbl{width:100%;border-collapse:collapse;font-size:.84rem;}
+.signtbl th{padding:.48rem .72rem;background:var(--card2);border:1px solid var(--b1);color:var(--t2);text-align:center;font-weight:500;}
+.signtbl td{padding:.48rem .72rem;border:1px solid var(--b1);text-align:center;color:var(--t2);}
+.pos{color:#60a5fa;font-weight:600;}.neg{color:#f87171;font-weight:600;}
+.rep{color:#fb923c;}.atr{color:#34d399;}
+
+/* ─── HOME CARDS ─── */
+.tcard{background:var(--card);border:1px solid var(--b1);border-radius:13px;padding:1.4rem;cursor:pointer;transition:transform .2s,border-color .2s;text-align:left;width:100%;display:block;}
+.tcard:hover{transform:translateY(-3px);border-color:var(--b2);}
+.tnum{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;opacity:.07;line-height:1;margin-bottom:.2rem;}
+.ttitle{font-family:'Syne',sans-serif;font-size:1.03rem;font-weight:700;margin-bottom:.3rem;color:var(--t1);}
+.teq{font-family:var(--mono);font-size:.8rem;margin-bottom:.35rem;}
+.tdesc{font-size:.81rem;color:var(--t2);line-height:1.6;}
+.tc1{border-left:3px solid var(--acc);}.tc1 .tnum,.tc1 .teq{color:var(--acc);}
+.tc2{border-left:3px solid var(--pur);}.tc2 .tnum,.tc2 .teq{color:var(--pur);}
+.tc3{border-left:3px solid var(--grn);}.tc3 .tnum,.tc3 .teq{color:var(--grn);}
+.tc4{border-left:3px solid var(--org);}.tc4 .tnum,.tc4 .teq{color:var(--org);}
+
+/* ─── BADGE ─── */
+.badge{display:inline-block;font-family:var(--mono);font-size:.62rem;padding:.18rem .55rem;border-radius:5px;letter-spacing:.05em;}
+.badge.fund{background:rgba(96,165,250,.1);color:var(--acc);border:1px solid rgba(96,165,250,.22);}
+.badge.der{background:rgba(167,139,250,.1);color:var(--pur);border:1px solid rgba(167,139,250,.22);}
+.badge.princ{background:rgba(52,211,153,.1);color:var(--grn);border:1px solid rgba(52,211,153,.22);}
+
+/* ─── FOOTER ─── */
+footer{text-align:center;padding:2rem;color:var(--t3);font-size:.75rem;font-family:var(--mono);border-top:1px solid var(--b1);margin-top:3rem;}
+
+/* ─── KATEX ─── */
+.katex{font-size:1em !important;}
+.eqbox .katex-display{margin:0 !important;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ HEADER ══ -->
+<div class="hdr">
+ <div class="hdr-in">
+  <div class="logo">
+   <div class="logo-ic">E</div>
+   <span class="logo-tx">Eletro<span>stática</span></span>
+  </div>
+  <nav class="tabs-nav">
+   <button class="t-btn active" onclick="goTo('inicio',this)">Início</button>
+   <button class="t-btn" onclick="goTo('campo',this)">Campo Elétrico</button>
+   <button class="t-btn" onclick="goTo('forca',this)">Força Elétrica</button>
+   <button class="t-btn" onclick="goTo('potencial',this)">Potencial Elétrico</button>
+   <button class="t-btn" onclick="goTo('energia',this)">Energia Potencial</button>
+   <button class="t-btn" onclick="goTo('resumo',this)">Resumo</button>
+  </nav>
+ </div>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════════════════ INÍCIO ══ -->
+<div id="inicio" class="page active">
+<div class="wrap">
+ <div class="hero">
+  <div class="htag">Física — Eletrostática</div>
+  <h1>Os quatro pilares do<br><em>campo elétrico</em></h1>
+  <p>Guia interativo completo sobre campo elétrico, força elétrica, potencial elétrico e energia potencial elétrica. Todas as equações em notação matemática profissional, com explicações detalhadas, casos de uso e simulações visuais.</p>
+ </div>
+
+ <div class="stitle">Conceitos fundamentais</div>
+ <div class="g2">
+  <button class="tcard tc1" onclick="goToByName('campo')">
+   <div class="tnum">01</div>
+   <div class="ttitle">Campo Elétrico</div>
+   <div class="teq">E = kQ/r²</div>
+   <div class="tdesc">Grandeza vetorial que descreve a influência de uma carga sobre o espaço ao redor. Medido em N/C ou V/m.</div>
+  </button>
+  <button class="tcard tc2" onclick="goToByName('forca')">
+   <div class="tnum">02</div>
+   <div class="ttitle">Força Elétrica</div>
+   <div class="teq">F = kq₁q₂/r²</div>
+   <div class="tdesc">Lei de Coulomb: força de interação entre cargas. Vetorial, pode ser atrativa ou repulsiva. Medida em Newtons.</div>
+  </button>
+  <button class="tcard tc3" onclick="goToByName('potencial')">
+   <div class="tnum">03</div>
+   <div class="ttitle">Potencial Elétrico</div>
+   <div class="teq">V = kQ/r</div>
+   <div class="tdesc">Trabalho por unidade de carga para trazer uma carga do infinito até um ponto. Grandeza escalar em Volts.</div>
+  </button>
+  <button class="tcard tc4" onclick="goToByName('energia')">
+   <div class="tnum">04</div>
+   <div class="ttitle">Energia Potencial</div>
+   <div class="teq">U = qV</div>
+   <div class="tdesc">Energia armazenada no sistema de cargas devido às suas posições relativas. Grandeza escalar em Joules.</div>
+  </button>
+ </div>
+
+ <div class="stitle">Constantes fundamentais</div>
+ <div class="g3">
+  <div class="card ca">
+   <div class="clbl ca">Constante de Coulomb</div>
+   <div class="eqbox big">$$k = \frac{1}{4\pi\varepsilon_0} \approx 9{,}0 \times 10^{9}\ \frac{\mathrm{N\cdot m^2}}{\mathrm{C^2}}$$</div>
+   <p class="prose">Base de todas as equações eletrostáticas. Relaciona-se com \(\varepsilon_0\) pela definição acima.</p>
+  </div>
+  <div class="card cp">
+   <div class="clbl cp">Permissividade do vácuo</div>
+   <div class="eqbox pur">$$\varepsilon_0 \approx 8{,}85 \times 10^{-12}\ \frac{\mathrm{C^2}}{\mathrm{N\cdot m^2}}$$</div>
+   <p class="prose">Constante que mede a capacidade do vácuo de "permitir" o campo elétrico.</p>
+  </div>
+  <div class="card cg">
+   <div class="clbl cg">Carga elementar</div>
+   <div class="eqbox grn">$$e = 1{,}602 \times 10^{-19}\ \mathrm{C}$$</div>
+   <p class="prose">Carga do próton. O elétron tem carga \(-e\). Toda carga elétrica é múltipla de \(e\).</p>
+  </div>
+ </div>
+
+ <div class="alert al">
+  <strong>Como navegar:</strong> Use as abas no topo para explorar cada grandeza. Cada seção traz a definição física, todas as equações em notação matemática completa, os casos de aplicação com explicações detalhadas, uma simulação visual interativa e uma calculadora numérica.
+ </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════ CAMPO ELÉTRICO ══ -->
+<div id="campo" class="page">
+<div class="wrap">
+ <div class="hero">
+  <div class="htag">Grandeza Vetorial — N/C ou V/m</div>
+  <h1>Campo <em>Elétrico</em></h1>
+  <p>O campo elétrico é uma grandeza física que representa a influência de uma distribuição de cargas sobre qualquer ponto do espaço. Uma carga de prova positiva \(q_0\) colocada nesse campo experimenta uma força \(\vec{F}\). O campo existe independentemente da carga de prova.</p>
+ </div>
+
+ <div class="stitle">Definição e equação geral</div>
+ <div class="g2">
+  <div class="card ca">
+   <div class="clbl ca">Definição operacional <span class="badge fund">FUNDAMENTAL</span></div>
+   <div class="eqbox big">$$\vec{E} = \frac{\vec{F}}{q_0}$$</div>
+   <div class="eqdesc">O campo \(\vec{E}\) num ponto é a razão entre a força elétrica \(\vec{F}\) que atuaria sobre uma carga de prova positiva \(q_0\) colocada naquele ponto e o valor de \(q_0\). O campo é uma propriedade do espaço, não da carga de prova.</div>
+  </div>
+  <div class="card">
+   <div class="clbl">Unidades equivalentes</div>
+   <div class="eqbox">$$1\ \frac{\mathrm{N}}{\mathrm{C}} = 1\ \frac{\mathrm{V}}{\mathrm{m}}$$</div>
+   <div class="eqdesc">Newton por Coulomb e Volt por metro são unidades idênticas. A segunda é usada quando o campo é calculado a partir de diferenças de potencial; a primeira quando vem diretamente da força.</div>
+   <div class="eqbox" style="margin-top:.7rem;">$$\vec{F} = q\,\vec{E}$$</div>
+   <div class="eqdesc">A força sobre qualquer carga \(q\) é \(q\vec{E}\). Se \(q>0\), a força tem o mesmo sentido do campo; se \(q<0\), sentido oposto.</div>
+  </div>
+ </div>
+
+ <div class="stitle">Casos de aplicação</div>
+ <div class="cnavs" id="campoNav">
+  <button class="cbtn active" onclick="caseSwitch('campo','pontual',this)">Carga Pontual</button>
+  <button class="cbtn" onclick="caseSwitch('campo','uniforme',this)">Campo Uniforme</button>
+  <button class="cbtn" onclick="caseSwitch('campo','super',this)">Superposição</button>
+  <button class="cbtn" onclick="caseSwitch('campo','condutor',this)">Condutor</button>
+  <button class="cbtn" onclick="caseSwitch('campo','plano',this)">Plano Infinito</button>
+ </div>
+
+ <!-- CASO: PONTUAL -->
+ <div id="caso-campo-pontual" class="cpanel active">
+  <div class="g2">
+   <div class="card ca">
+    <div class="clbl ca">Campo de carga pontual <span class="badge fund">FUNDAMENTAL</span></div>
+    <div class="eqbox big">$$E = k\,\frac{|Q|}{r^2}$$</div>
+    <div class="eqdesc">Onde \(k \approx 9\times10^9\ \mathrm{N\cdot m^2/C^2}\), \(Q\) é a carga fonte (em Coulombs) e \(r\) é a distância ao ponto de interesse (em metros). O resultado \(E\) é o módulo do campo (sempre ≥ 0).</div>
+   </div>
+   <div class="card">
+    <div class="clbl">Forma vetorial</div>
+    <div class="eqbox">$$\vec{E} = k\,\frac{Q}{r^2}\,\hat{r}$$</div>
+    <div class="eqdesc">onde \(\hat{r}\) é o vetor unitário que aponta da carga \(Q\) para o ponto \(P\). Se \(Q>0\), o campo aponta para fora (\(\vec{E}\) no mesmo sentido de \(\hat{r}\)). Se \(Q<0\), o campo aponta para dentro (sentido oposto a \(\hat{r}\)).</div>
+   </div>
+  </div>
+  <div class="prose">
+   <p><strong>Lei do inverso do quadrado:</strong> o campo diminui com o quadrado da distância. Dobrar \(r\) reduz o campo a \(\frac{1}{4}\) do valor original. Triplicar \(r\) reduz a \(\frac{1}{9}\).</p>
+   <p><strong>Direção das linhas de campo:</strong> partem da carga positiva e chegam à carga negativa. Onde as linhas são mais densas, o campo é mais intenso (próximo à carga).</p>
+  </div>
+  <div class="alert al">
+   <strong>Unidades e conversões comuns:</strong> Cargas em problemas costumam aparecer em microcoulombs \((\mu\mathrm{C} = 10^{-6}\ \mathrm{C})\) ou nanocoulombs \((\mathrm{nC} = 10^{-9}\ \mathrm{C})\). Lembre-se sempre de converter para Coulombs antes de substituir na fórmula.
+  </div>
+  <table class="vtbl">
+   <thead><tr><th>Símbolo</th><th>Grandeza</th><th>Unidade SI</th><th>Observação</th></tr></thead>
+   <tbody>
+    <tr><td>\(E\)</td><td>Módulo do campo elétrico</td><td>N/C = V/m</td><td>Sempre ≥ 0</td></tr>
+    <tr><td>\(k\)</td><td>Constante de Coulomb</td><td>N·m²/C²</td><td>\(k \approx 9\times10^9\)</td></tr>
+    <tr><td>\(Q\)</td><td>Carga fonte</td><td>Coulomb (C)</td><td>Pode ser + ou −</td></tr>
+    <tr><td>\(r\)</td><td>Distância à carga</td><td>metro (m)</td><td>Sempre positivo</td></tr>
+    <tr><td>\(\hat{r}\)</td><td>Vetor unitário radial</td><td>adimensional</td><td>De Q até o ponto P</td></tr>
+   </tbody>
+  </table>
+
+  <div class="simwrap">
+   <div class="simtop"><span class="simtitle">Simulação — Linhas de Campo de Carga Pontual</span></div>
+   <canvas id="cvCampoPontual" width="700" height="320"></canvas>
+   <div class="simctrl">
+    <div class="ctrl">
+     <div class="ctlbl">Carga Q <span class="ctval" id="vCPQ">+5 μC</span></div>
+     <input type="range" id="sCPQ" min="-10" max="10" value="5" step="1" oninput="drawCampoPontual()">
+    </div>
+   </div>
+  </div>
+
+  <div class="calc">
+   <div class="calch">⚡ Calculadora — Campo de Carga Pontual</div>
+   <div class="calcg">
+    <div class="cfield"><label>Q (μC)</label><input type="number" id="cpQ" value="5" step="0.1"></div>
+    <div class="cfield"><label>r (m)</label><input type="number" id="cpR" value="0.1" step="0.01" min="0.001"></div>
+   </div>
+   <button class="cbtn2" onclick="calcCP()">Calcular E</button>
+   <div class="cres" id="resCP">—</div>
+  </div>
+ </div>
+
+ <!-- CASO: UNIFORME -->
+ <div id="caso-campo-uniforme" class="cpanel">
+  <div class="g2">
+   <div class="card ca">
+    <div class="clbl ca">Campo uniforme — capacitor plano <span class="badge fund">FUNDAMENTAL</span></div>
+    <div class="eqbox big">$$E = \frac{V}{d}$$</div>
+    <div class="eqdesc">Entre as placas de um capacitor plano paralelo, o campo é uniforme. \(V\) é a diferença de potencial entre as placas (em Volts) e \(d\) é a distância entre elas (em metros).</div>
+   </div>
+   <div class="card cg">
+    <div class="clbl cg">Relação com densidade de carga</div>
+    <div class="eqbox grn">$$E = \frac{\sigma}{\varepsilon_0}$$</div>
+    <div class="eqdesc">onde \(\sigma\) é a densidade superficial de carga (\(\mathrm{C/m^2}\)) e \(\varepsilon_0 \approx 8{,}85\times10^{-12}\ \mathrm{C^2/(N\cdot m^2)}\). Esta forma é usada quando a carga nas placas é conhecida.</div>
+   </div>
+  </div>
+  <div class="prose">
+   <p><strong>O que significa "campo uniforme"?</strong> Em campo uniforme, o vetor \(\vec{E}\) tem a mesma intensidade, direção e sentido em todos os pontos da região. As linhas de campo são paralelas e igualmente espaçadas.</p>
+   <p><strong>Analogia com a gravidade:</strong> uma partícula carregada em campo uniforme é análoga a um projétil em campo gravitacional uniforme. A força é constante → aceleração constante → as equações do <em>Movimento Uniformemente Variado</em> (MUV) se aplicam.</p>
+  </div>
+  <div class="alert ag">
+   <strong>Força sobre uma partícula em campo uniforme:</strong> \(F = qE = q\dfrac{V}{d}\). Como \(E\) é constante, a força \(F\) é constante, portanto a aceleração \(a = F/m = qE/m\) também é constante. Isso permite usar as equações cinemáticas \(v = v_0 + at\) e \(s = v_0 t + \tfrac{1}{2}at^2\).
+  </div>
+  <div class="simwrap">
+   <div class="simtop"><span class="simtitle">Simulação — Campo Uniforme entre Placas Paralelas</span></div>
+   <canvas id="cvCampoUnif" width="700" height="300"></canvas>
+   <div class="simctrl">
+    <div class="ctrl">
+     <div class="ctlbl">Tensão V (Volts) <span class="ctval" id="vCUV">100 V</span></div>
+     <input type="range" id="sCUV" min="10" max="300" value="100" step="10" oninput="drawCampoUnif()">
+    </div>
+    <div class="ctrl">
+     <div class="ctlbl">Distância d (cm) <span class="ctval" id="vCUD">5 cm</span></div>
+     <input type="range" id="sCUD" min="2" max="20" value="5" step="1" oninput="drawCampoUnif()">
+    </div>
+   </div>
+  </div>
+  <div class="calc">
+   <div class="calch">⚡ Calculadora — Campo Uniforme</div>
+   <div class="calcg">
+    <div class="cfield"><label>V (Volts)</label><input type="number" id="cuV" value="100"></div>
+    <div class="cfield"><label>d (m)</label><input type="number" id="cuD" value="0.05" step="0.001" min="0.001"></div>
+   </div>
+   <button class="cbtn2" onclick="calcCU()">Calcular E</button>
+   <div class="cres" id="resCU">—</div>
+  </div>
+ </div>
+
+ <!-- CASO: SUPERPOSIÇÃO -->
+ <div id="caso-campo-super" class="cpanel">
+  <div class="card ca">
+   <div class="clbl ca">Princípio da Superposição <span class="badge princ">PRINCÍPIO</span></div>
+   <div class="eqbox big">$$\vec{E}_{\mathrm{total}} = \vec{E}_1 + \vec{E}_2 + \cdots + \vec{E}_n = \sum_{i=1}^{n}\vec{E}_i$$</div>
+   <div class="eqdesc">O campo resultante em um ponto é a <strong>soma vetorial</strong> dos campos individuais de cada carga. As cargas não interferem entre si — cada uma cria seu próprio campo de forma independente.</div>
+  </div>
+  <div class="prose">
+   <p><strong>Procedimento para calcular o campo resultante:</strong></p>
+   <ul>
+    <li>Calcule o módulo de cada campo individual: \(E_i = k|Q_i|/r_i^2\).</li>
+    <li>Determine a direção de cada \(\vec{E}_i\) (para onde apontaria sobre carga de prova positiva).</li>
+    <li>Decomponha cada vetor em componentes: \(E_{ix} = E_i\cos\theta_i\) e \(E_{iy} = E_i\sin\theta_i\).</li>
+    <li>Some as componentes: \(E_x = \sum E_{ix}\) e \(E_y = \sum E_{iy}\).</li>
+    <li>Recomponha: \(E_{\mathrm{total}} = \sqrt{E_x^2 + E_y^2}\), \(\;\theta = \arctan(E_y/E_x)\).</li>
+   </ul>
+  </div>
+  <div class="simwrap">
+   <div class="simtop"><span class="simtitle">Simulação — Superposição de Campos de Duas Cargas</span></div>
+   <canvas id="cvCampoSuper" width="700" height="320"></canvas>
+   <div class="simctrl">
+    <div class="ctrl">
+     <div class="ctlbl">Carga Q₁ (μC) <span class="ctval" id="vCSQ1">+5</span></div>
+     <input type="range" id="sCSQ1" min="-8" max="8" value="5" step="1" oninput="drawCampoSuper()">
+    </div>
+    <div class="ctrl">
+     <div class="ctlbl">Carga Q₂ (μC) <span class="ctval" id="vCSQ2">−5</span></div>
+     <input type="range" id="sCSQ2" min="-8" max="8" value="-5" step="1" oninput="drawCampoSuper()">
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- CASO: CONDUTOR -->
+ <div id="caso-campo-condutor" class="cpanel">
+  <div class="g2">
+   <div class="card ca">
+    <div class="clbl ca">Interior do condutor <span class="badge fund">FUNDAMENTAL</span></div>
+    <div class="eqbox big">$$E_{\mathrm{interno}} = 0$$</div>
+    <div class="eqdesc">Em equilíbrio eletrostático, o campo elétrico no interior de qualquer condutor é nulo. As cargas livres se redistribuem até anular completamente o campo interno.</div>
+   </div>
+   <div class="card cg">
+    <div class="clbl cg">Superfície do condutor</div>
+    <div class="eqbox grn">$$E_{\mathrm{sup}} = \frac{\sigma}{\varepsilon_0}$$</div>
+    <div class="eqdesc">Na superfície, o campo é perpendicular à superfície e proporcional à densidade local de carga \(\sigma\). Regiões de maior curvatura (pontas) acumulam mais carga e têm campo mais intenso.</div>
+   </div>
+  </div>
+  <div class="alert al">
+   <strong>Gaiola de Faraday:</strong> Uma cavidade interna a um condutor fechado está completamente blindada de campos externos — \(E = 0\) no interior da cavidade, independentemente do campo fora. Esse princípio é a base da blindagem eletrostática usada em cabos coaxiais e equipamentos eletrônicos sensíveis.
+  </div>
+  <div class="alert ao">
+   <strong>Efeito das pontas:</strong> Em pontas e superfícies muito curvas, \(\sigma\) é maior, portanto \(E\) é mais intenso. Isso pode causar descarga elétrica pelo ar — princípio do para-raios, que drena silenciosamente a carga das nuvens por seu efeito de ponta.
+  </div>
+ </div>
+
+ <!-- CASO: PLANO INFINITO -->
+ <div id="caso-campo-plano" class="cpanel">
+  <div class="g2">
+   <div class="card ca">
+    <div class="clbl ca">Plano infinito com carga uniforme \(\sigma\)</div>
+    <div class="eqbox big">$$E = \frac{\sigma}{2\,\varepsilon_0}$$</div>
+    <div class="eqdesc">Campo produzido por um plano infinito com densidade superficial uniforme. Perpendicular ao plano e <strong>independente da distância</strong>! Válido para pontos longe das bordas.</div>
+   </div>
+   <div class="card cg">
+    <div class="clbl cg">Capacitor de placas paralelas (superposição)</div>
+    <div class="eqbox grn">$$E_{\mathrm{entre}} = \frac{\sigma}{\varepsilon_0}, \quad E_{\mathrm{fora}} = 0$$</div>
+    <div class="eqdesc">Os campos dos dois planos se somam entre as placas e se cancelam fora. Isso cria o campo uniforme característico do capacitor. Combinando com \(E = V/d\): \(\sigma = \varepsilon_0 V/d\).</div>
+   </div>
+  </div>
+ </div>
+
+</div><!-- /wrap -->
+</div><!-- /campo -->
+
+<!-- ══════════════════════════════════════ FORÇA ELÉTRICA ══ -->
+<div id="forca" class="page">
+<div class="wrap">
+ <div class="hero">
+  <div class="htag">Grandeza Vetorial — Newton (N)</div>
+  <h1>Força <em>Elétrica</em></h1>
+  <p>A Lei de Coulomb descreve a força de interação entre duas cargas pontuais. É uma força de ação à distância, vetorial, que pode ser atrativa ou repulsiva. Sua forma é idêntica à Lei da Gravitação Universal, mas eletrostática é \(10^{36}\) vezes mais intensa (para cargas elementares).</p>
+ </div>
+
+ <div class="stitle">Equações fundamentais</div>
+ <div class="g2">
+  <div class="card ca">
+   <div class="clbl ca">Lei de Coulomb <span class="badge fund">FUNDAMENTAL</span></div>
+   <div class="eqbox big">$$F = k\,\frac{|q_1|\cdot|q_2|}{r^2}$$</div>
+   <div class="eqdesc">Módulo da força entre as cargas \(q_1\) e \(q_2\) separadas por \(r\). O sinal (atração ou repulsão) é determinado pelos sinais das cargas, não pela fórmula acima.</div>
+  </div>
+  <div class="card">
+   <div class="clbl">Força a partir do campo <span class="badge der">DERIVADA</span></div>
+   <div class="eqbox">$$\vec{F} = q\,\vec{E}$$</div>
+   <div class="eqdesc">Se o campo \(\vec{E}\) em um ponto já é conhecido, a força sobre qualquer carga \(q\) naquele ponto é \(q\vec{E}\). Para \(q>0\): mesma direção do campo. Para \(q<0\): direção oposta.</div>
+  </div>
+ </div>
+
+ <div class="stitle">Casos de aplicação</div>
+ <div class="cnavs">
+  <button class="cbtn active" onclick="caseSwitch('forca','rep',this)">Repulsão</button>
+  <button class="cbtn" onclick="caseSwitch('forca','atr',this)">Atração</button>
+  <button class="cbtn" onclick="caseSwitch('forca','sup',this)">Superposição</button>
+  <button class="cbtn" onclick="caseSwitch('forca','eq',this)">Equilíbrio</button>
+  <button class="cbtn" onclick="caseSwitch('forca','grav',this)">vs. Gravidade</button>
+ </div>
+
+ <!-- Repulsão -->
+ <div id="caso-forca-rep" class="cpanel active">
+  <div class="alert al"><strong>Cargas de mesmo sinal (++ ou −−):</strong> o produto \(q_1 q_2 > 0\). A força é repulsiva — os vetores força apontam em sentidos opostos, afastando as cargas.</div>
+  <div class="simwrap">
+   <div class="simtop"><span class="simtitle">Simulação — Repulsão entre Cargas Iguais</span></div>
+   <canvas id="cvForcaRep" width="700" height="240"></canvas>
+   <div class="simctrl">
+    <div class="ctrl">
+     <div class="ctlbl">|q₁| = |q₂| (μC) <span class="ctval" id="vFRQ">5</span></div>
+     <input type="range" id="sFRQ" min="1" max="12" value="5" step="1" oninput="drawForcaRep()">
+    </div>
+    <div class="ctrl">
+     <div class="ctlbl">Distância r (cm) <span class="ctval" id="vFRD">20 cm</span></div>
+     <input type="range" id="sFRD" min="5" max="45" value="20" step="1" oninput="drawForcaRep()">
+    </div>
+   </div>
+  </div>
+  <div class="calc">
+   <div class="calch">⚡ Calculadora — Lei de Coulomb</div>
+   <div class="calcg">
+    <div class="cfield"><label>q₁ (μC)</label><input type="number" id="fcq1" value="5" step="0.1"></div>
+    <div class="cfield"><label>q₂ (μC)</label><input type="number" id="fcq2" value="5" step="0.1"></div>
+    <div class="cfield"><label>r (m)</label><input type="number" id="fcr" value="0.1" step="0.001" min="0.001"></div>
+   </div>
+   <button class="cbtn2" onclick="calcFC()">Calcular F</button>
+   <div class="cres" id="resFC">—</div>
+  </div>
+ </div>
+
+ <!-- Atração -->
+ <div id="caso-forca-atr" class="cpanel">
+  <div class="alert ap"><strong>Cargas de sinais opostos (+−):</strong> o produto \(q_1 q_2 < 0\). A força é atrativa — os vetores força apontam um para o outro, aproximando as cargas. O módulo da força é o mesmo, dado pela Lei de Coulomb.</div>
+  <div class="simwrap">
+   <div class="simtop"><span class="simtitle">Simulação — Atração entre Cargas Opostas</span></div>
+   <canvas id="cvForcaAtr" width="700" height="240"></canvas>
+   <div class="simctrl">
+    <div class="ctrl">
+     <div class="ctlbl">Magnitude |q| (μC) <span class="ctval" id="vFAQ">5</span></div>
+     <input type="range" id="sFAQ" min="1" max="12" value="5" step="1" oninput="drawForcaAtr()">
+    </div>
+    <div class="ctrl">
+     <div class="ctlbl">Distância r (cm) <span class="ctval" id="vFAD">20 cm</span></div>
+     <input type="range" id="sFAD" min="5" max="45" value="20" step="1" oninput="drawForcaAtr()">
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- Superposição de forças -->
+ <div id="caso-forca-sup" class="cpanel">
+  <div class="card ca">
+   <div class="clbl ca">Superposição de forças <span class="badge princ">PRINCÍPIO</span></div>
+   <div class="eqbox big">$$\vec{F}_{\mathrm{res}} = \vec{F}_{12} + \vec{F}_{13} + \cdots + \vec{F}_{1n} = \sum_{j \neq 1}\vec{F}_{1j}$$</div>
+   <div class="eqdesc">A força resultante sobre uma carga \(q_1\) é a soma vetorial das forças individuais de todas as outras cargas. Cada par obedece à Lei de Coulomb de forma independente.</div>
+  </div>
+  <div class="prose">
+   <p><strong>Passo a passo para N cargas:</strong></p>
+   <ul>
+    <li>Calcule \(F_{1j} = k|q_1||q_j|/r_{1j}^2\) para cada \(j\).</li>
+    <li>Determine se cada força é atrativa ou repulsiva (sinais das cargas).</li>
+    <li>Decomponha: \(F_{1jx} = F_{1j}\cos\theta_j\) e \(F_{1jy} = F_{1j}\sin\theta_j\).</li>
+    <li>Some: \(F_x = \sum F_{1jx}\) e \(F_y = \sum F_{1jy}\).</li>
+    <li>Recomponha: \(F_{\mathrm{res}} = \sqrt{F_x^2 + F_y^2}\).</li>
+   </ul>
+  </div>
+ </div>
+
+ <!-- Equilíbrio -->
+ <div id="caso-forca-eq" class="cpanel">
+  <div class="prose">
+   <p><strong>Equilíbrio eletrostático:</strong> uma carga está em equilíbrio quando a força elétrica resultante sobre ela é nula. Para três cargas em linha, se a carga do meio for oposta em sinal às extremas, pode haver equilíbrio.</p>
+   <p><strong>Condição de equilíbrio:</strong></p>
+  </div>
+  <div class="eqbox big">$$\sum \vec{F}_i = \vec{0} \implies k\frac{|q_1||q_0|}{r_1^2} = k\frac{|q_2||q_0|}{r_2^2}$$</div>
+  <div class="prose">
+   <p>Cancelando \(k\) e \(|q_0|\):</p>
+  </div>
+  <div class="eqbox">$$\frac{|q_1|}{r_1^2} = \frac{|q_2|}{r_2^2} \implies r_1 = r_2\sqrt{\frac{|q_1|}{|q_2|}}$$</div>
+  <div class="alert ag"><strong>Atenção:</strong> para que o equilíbrio seja possível entre duas cargas do mesmo sinal, a carga de teste deve ter sinal oposto e ficar entre elas. Para cargas de sinais opostos, não existe posição de equilíbrio no segmento entre elas (as forças sempre se somam).</div>
+ </div>
+
+ <!-- Comparação com gravidade -->
+ <div id="caso-forca-grav" class="cpanel">
+  <div class="g2">
+   <div class="card ca">
+    <div class="clbl ca">Força Elétrica</div>
+    <div class="eqbox big">$$F_e = k\,\frac{|q_1||q_2|}{r^2}$$</div>
+    <div class="eqdesc">Pode ser atrativa ou repulsiva. Depende das cargas. \(k \approx 9\times10^9\ \mathrm{N\cdot m^2/C^2}\).</div>
+   </div>
+   <div class="card">
+    <div class="clbl">Força Gravitacional</div>
+    <div class="eqbox">$$F_g = G\,\frac{m_1 m_2}{r^2}$$</div>
+    <div class="eqdesc">Sempre atrativa. Depende das massas. \(G \approx 6{,}67\times10^{-11}\ \mathrm{N\cdot m^2/kg^2}\).</div>
+   </div>
+  </div>
+  <div class="eqbox big">$$\frac{F_e}{F_g} = \frac{k\,e^2}{G\,m_e\,m_p} \approx 2{,}3 \times 10^{39}$$</div>
+  <div class="alert ao"><strong>A força elétrica entre um elétron e um próton é \(\approx 2{,}3\times10^{39}\) vezes maior que a gravitacional!</strong> Apesar disso, a gravidade domina em escalas astronômicas porque a matéria em grandes quantidades é eletricamente neutra (cargas positivas e negativas se cancelam).</div>
+  <div class="calc">
+   <div class="calch">⚡ Razão F_elétrica / F_gravitacional</div>
+   <div class="calcg">
+    <div class="cfield"><label>r (m)</label><input type="number" id="fgR" value="1e-10" step="1e-12"></div>
+   </div>
+   <button class="cbtn2" onclick="calcFG()">Calcular razão</button>
+   <div class="cres" id="resFG">—</div>
+  </div>
+ </div>
+
+ <div class="stitle">Tabela de sinais — Tipo de força</div>
+ <div style="overflow-x:auto;background:var(--card);border:1px solid var(--b1);border-radius:12px;padding:1.2rem;">
+  <table class="signtbl">
+   <tr><th>q₁</th><th>q₂</th><th>q₁·q₂</th><th>Tipo de força</th><th>Comportamento</th></tr>
+   <tr><td class="pos">+</td><td class="pos">+</td><td class="pos">&gt; 0</td><td class="rep">Repulsiva</td><td>As cargas se afastam</td></tr>
+   <tr><td class="neg">−</td><td class="neg">−</td><td class="pos">&gt; 0</td><td class="rep">Repulsiva</td><td>As cargas se afastam</td></tr>
+   <tr><td class="pos">+</td><td class="neg">−</td><td class="neg">&lt; 0</td><td class="atr">Atrativa</td><td>As cargas se aproximam</td></tr>
+   <tr><td class="neg">−</td><td class="pos">+</td><td class="neg">&lt; 0</td><td class="atr">Atrativa</td><td>As cargas se aproximam</td></tr>
+  </table>
+ </div>
+
+</div></div>
+
+<!-- ══════════════════════════════════════ POTENCIAL ══ -->
+<div id="potencial" class="page">
+<div class="wrap">
+ <div class="hero">
+  <div class="htag">Grandeza Escalar — Volt (V)</div>
+  <h1>Potencial <em>Elétrico</em></h1>
+  <p>O potencial elétrico é o trabalho por unidade de carga necessário para transportar uma carga de prova positiva do infinito até um ponto. Por ser <strong>escalar</strong>, o cálculo de \(V\) por superposição é muito mais simples que o do campo vetorial — basta somar algebricamente!</p>
+ </div>
+
+ <div class="stitle">Definição e equação geral</div>
+ <div class="g2">
+  <div class="card ca">
+   <div class="clbl ca">Definição <span class="badge fund">FUNDAMENTAL</span></div>
+   <div class="eqbox big">$$V = \frac{W_{\infty\to P}}{q_0}$$</div>
+   <div class="eqdesc">onde \(W_{\infty\to P}\) é o trabalho realizado pela força elétrica ao transportar a carga de prova \(q_0\) do infinito até o ponto \(P\). O potencial é uma propriedade do espaço (referência: \(V = 0\) no infinito).</div>
+  </div>
+  <div class="card">
+   <div class="clbl">Relação com campo — campo uniforme <span class="badge der">DERIVADA</span></div>
+   <div class="eqbox">$$E = \frac{|\Delta V|}{d} \quad \Longleftrightarrow \quad \Delta V = -E\cdot d$$</div>
+   <div class="eqdesc">O campo aponta na direção em que \(V\) decresce mais rapidamente. Em 1D (campo uniforme), o campo é a variação de potencial por unidade de comprimento. O sinal negativo indica que \(\vec{E}\) aponta de maior para menor \(V\).</div>
+  </div>
+ </div>
+
+ <div class="stitle">Casos de aplicação</div>
+ <div class="cnavs">
+  <button class="cbtn active" onclick="caseSwitch('pot','pontual',this)">Carga Pontual</button>
+  <button class="cbtn" onclick="caseSwitch('pot','uniforme',this)">Campo Uniforme</button>
+  <button class="cbtn" onclick="caseSwitch('pot','super',this)">Superposição</button>
+  <button class="cbtn" onclick="caseSwitch('pot','equip',this)">Equipotenciais</button>
+  <button class="cbtn" onclick="caseSwitch('pot','condutor',this)">Condutor</button>
+  <button class="cbtn" onclick="caseSwitch('pot','esfera',this)">Esfera Condutora</button>
+ </div>
+
+ <!-- Pontual -->
+ <div id="caso-pot-pontual" class="cpanel active">
+  <div class="g2">
+   <div class="card ca">
+    <div class="clbl ca">Potencial de carga pontual <span class="badge fund">FUNDAMENTAL</span></div>
+    <div class="eqbox big">$$V = k\,\frac{Q}{r}$$</div>
+    <div class="eqdesc">Potencial no ponto P a distância \(r\) da carga \(Q\). Diferente do campo (\(\propto 1/r^2\)), o potencial cai com \(1/r\). Para \(Q>0\): \(V>0\). Para \(Q<0\): \(V<0\).</div>
+   </div>
+   <div class="card cg">
+    <div class="clbl cg">Relação V→E</div>
+    <div class="eqbox grn">$$E = -\frac{\Delta V}{\Delta r}$$</div>
+    <div class="eqdesc">O campo é a derivada negativa do potencial em relação à distância. O campo aponta na direção em que o potencial diminui. Verificação: \(E = -d(kQ/r)/dr = kQ/r^2\). ✓</div>
+   </div>
+  </div>
+  <div class="simwrap">
+   <div class="simtop"><span class="simtitle">Visualização — Mapa de Potencial e Equipotenciais de Carga Pontual</span></div>
+   <canvas id="cvPotPontual" width="700" height="320"></canvas>
+   <div class="simctrl">
+    <div class="ctrl">
+     <div class="ctlbl">Carga Q (μC) <span class="ctval" id="vPPQ">+4</span></div>
+     <input type="range" id="sPPQ" min="-8" max="8" value="4" step="1" oninput="drawPotPontual()">
+    </div>
+   </div>
+  </div>
+  <div class="calc">
+   <div class="calch">⚡ Calculadora — Potencial de Carga Pontual</div>
+   <div class="calcg">
+    <div class="cfield"><label>Q (μC)</label><input type="number" id="ppQ" value="5" step="0.1"></div>
+    <div class="cfield"><label>r (m)</label><input type="number" id="ppR" value="0.1" step="0.01" min="0.001"></div>
+   </div>
+   <button class="cbtn2" onclick="calcPP()">Calcular V</button>
+   <div class="cres" id="resPP">—</div>
+  </div>
+ </div>
+
+ <!-- Uniforme -->
+ <div id="caso-pot-uniforme" class="cpanel">
+  <div class="g2">
+   <div class="card ca">
+    <div class="clbl ca">Potencial em campo uniforme</div>
+    <div class="eqbox big">$$\Delta V = V_A - V_B = E\cdot d$$</div>
+    <div class="eqdesc">A diferença de potencial entre dois pontos A e B, separados por \(d\) na direção do campo, é \(E\cdot d\). Como \(E = V/d\), temos \(\Delta V = (V/d)\cdot d = V\). ✓</div>
+   </div>
+   <div class="card cg">
+    <div class="clbl cg">Trabalho em campo uniforme</div>
+    <div class="eqbox grn">$$W_{A\to B} = q\,(V_A - V_B) = q\,E\,d$$</div>
+    <div class="eqdesc">O trabalho da força elétrica ao mover a carga \(q\) de A (alto potencial) para B (baixo potencial) é positivo se \(q>0\), pois a força tem a mesma direção do deslocamento.</div>
+   </div>
+  </div>
+  <div class="alert al"><strong>Variação linear:</strong> em campo uniforme, \(V\) varia linearmente com a posição. As curvas equipotenciais são planos paralelos às placas, igualmente espaçados se o campo for constante.</div>
+ </div>
+
+ <!-- Superposição -->
+ <div id="caso-pot-super" class="cpanel">
+  <div class="card ca">
+   <div class="clbl ca">Superposição de potenciais <span class="badge princ">PRINCÍPIO</span></div>
+   <div class="eqbox big">$$V_{\mathrm{total}} = V_1 + V_2 + \cdots + V_n = \sum_{i=1}^{n}k\,\frac{Q_i}{r_i}$$</div>
+   <div class="eqdesc">Como o potencial é escalar, a superposição é uma simples soma algébrica — sem necessidade de decompor vetores! Isso é uma grande vantagem sobre o campo elétrico.</div>
+  </div>
+  <div class="alert ag"><strong>Vantagem do potencial:</strong> muitas vezes é mais fácil calcular \(V\) por superposição escalar e depois obter \(E = -\Delta V/\Delta r\), do que calcular \(\vec{E}\) vetorialmente. Use potencial quando há muitas cargas!</div>
+  <div class="prose">
+   <p><strong>Exemplo — campo zero, potencial não-nulo:</strong> no ponto médio entre duas cargas iguais e de mesmo sinal \((+Q, +Q)\), os campos se cancelam por simetria (\(\vec{E} = \vec{0}\)), mas o potencial é \(V = 2kQ/r \neq 0\). Potencial nulo e campo nulo são conceitos independentes!</p>
+  </div>
+ </div>
+
+ <!-- Equipotenciais -->
+ <div id="caso-pot-equip" class="cpanel">
+  <div class="prose">
+   <p><strong>Superfície equipotencial:</strong> é o conjunto de todos os pontos com o mesmo valor de potencial \(V\). Nenhum trabalho é realizado ao mover uma carga sobre uma superfície equipotencial, pois \(W = q\Delta V = q\cdot0 = 0\).</p>
+   <p><strong>Relação com as linhas de campo:</strong> o campo elétrico é sempre perpendicular às superfícies equipotenciais. Isso é uma consequência de \(\vec{E} = -\nabla V\) (o gradiente de \(V\)).</p>
+  </div>
+  <div class="simwrap">
+   <div class="simtop"><span class="simtitle">Visualização — Equipotenciais e Campo de Duas Cargas</span></div>
+   <canvas id="cvEquip" width="700" height="340"></canvas>
+   <div class="simctrl">
+    <div class="ctrl">
+     <div class="ctlbl">Q₁ (μC) <span class="ctval" id="vEQ1">+4</span></div>
+     <input type="range" id="sEQ1" min="-7" max="7" value="4" step="1" oninput="drawEquip()">
+    </div>
+    <div class="ctrl">
+     <div class="ctlbl">Q₂ (μC) <span class="ctval" id="vEQ2">−4</span></div>
+     <input type="range" id="sEQ2" min="-7" max="7" value="-4" step="1" oninput="drawEquip()">
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- Condutor -->
+ <div id="caso-pot-condutor" class="cpanel">
+  <div class="g2">
+   <div class="card ca">
+    <div class="clbl ca">Condutor em equilíbrio</div>
+    <div class="eqbox big">$$V_{\mathrm{condutor}} = \mathrm{constante}$$</div>
+    <div class="eqdesc">Todo o volume de um condutor em equilíbrio está ao mesmo potencial. Como \(E=0\) internamente, não há variação de \(V\) — o condutor é uma superfície equipotencial.</div>
+   </div>
+   <div class="card cg">
+    <div class="clbl cg">Consequência para cavidades</div>
+    <div class="eqbox grn">$$V_{\mathrm{cavidade}} = V_{\mathrm{condutor}}$$</div>
+    <div class="eqdesc">Qualquer cavidade vazia dentro de um condutor fechado tem o mesmo potencial que o condutor. Além disso, \(E=0\) na cavidade (Gaiola de Faraday).</div>
+   </div>
+  </div>
+ </div>
+
+ <!-- Esfera -->
+ <div id="caso-pot-esfera" class="cpanel">
+  <div class="g2">
+   <div class="card ca">
+    <div class="clbl ca">Esfera condutora carregada — exterior (\(r \geq R\))</div>
+    <div class="eqbox big">$$V(r) = k\,\frac{Q}{r}, \quad r \geq R$$</div>
+    <div class="eqdesc">Fora da esfera (raio \(R\), carga total \(Q\)), o potencial é idêntico ao de uma carga pontual \(Q\) no centro. O campo exterior também se comporta como pontual: \(E = kQ/r^2\).</div>
+   </div>
+   <div class="card cp">
+    <div class="clbl cp">Interior (\(r < R\))</div>
+    <div class="eqbox pur">$$V(r) = k\,\frac{Q}{R} = \mathrm{constante}, \quad r < R$$</div>
+    <div class="eqdesc">O interior tem potencial constante (igual ao da superfície). O campo interno é zero. O potencial máximo ocorre na superfície: \(V_{\mathrm{max}} = kQ/R\).</div>
+   </div>
+  </div>
+ </div>
+
+</div></div>
+
+<!-- ══════════════════════════════════════ ENERGIA ══ -->
+<div id="energia" class="page">
+<div class="wrap">
+ <div class="hero">
+  <div class="htag">Grandeza Escalar — Joule (J)</div>
+  <h1>Energia Potencial <em>Elétrica</em></h1>
+  <p>A energia potencial elétrica é a energia armazenada no sistema de cargas em virtude de suas posições relativas. Assim como a energia potencial gravitacional \(U = mgh\), a elétrica pode ser convertida em energia cinética. A força elétrica é conservativa: o trabalho independe do caminho percorrido.</p>
+ </div>
+
+ <div class="stitle">Equações fundamentais</div>
+ <div class="g2">
+  <div class="card ca">
+   <div class="clbl ca">Via potencial <span class="badge fund">FUNDAMENTAL</span></div>
+   <div class="eqbox big">$$U = q\,V$$</div>
+   <div class="eqdesc">Energia de uma carga \(q\) colocada em um ponto com potencial \(V\). É o trabalho que um agente externo realizaria para trazer \(q\) do infinito até aquele ponto (supondo que \(V\) não é alterado).</div>
+  </div>
+  <div class="card cg">
+   <div class="clbl cg">Par de cargas pontuais <span class="badge fund">FUNDAMENTAL</span></div>
+   <div class="eqbox grn">$$U = k\,\frac{q_1\,q_2}{r}$$</div>
+   <div class="eqdesc">Energia de interação de duas cargas. Se \(q_1 q_2 > 0\): \(U > 0\) (sistema repulsivo, é preciso fornecer energia para aproximar). Se \(q_1 q_2 < 0\): \(U < 0\) (sistema atrativo, libera energia ao aproximar).</div>
+  </div>
+ </div>
+
+ <div class="stitle">Casos de aplicação</div>
+ <div class="cnavs">
+  <button class="cbtn active" onclick="caseSwitch('en','trab',this)">Trabalho e ΔU</button>
+  <button class="cbtn" onclick="caseSwitch('en','cons',this)">Conservação</button>
+  <button class="cbtn" onclick="caseSwitch('en','sist',this)">Sistema de N cargas</button>
+  <button class="cbtn" onclick="caseSwitch('en','cap',this)">Capacitor</button>
+  <button class="cbtn" onclick="caseSwitch('en','acel',this)">Aceleração de partículas</button>
+ </div>
+
+ <!-- Trabalho -->
+ <div id="caso-en-trab" class="cpanel active">
+  <div class="g2">
+   <div class="card ca">
+    <div class="clbl ca">Trabalho da força elétrica</div>
+    <div class="eqbox big">$$W_{A \to B} = q\,(V_A - V_B) = -\Delta U$$</div>
+    <div class="eqdesc">O trabalho realizado pela força elétrica ao mover \(q\) de A a B é igual a \(q(V_A - V_B)\). Corresponde à diminuição da energia potencial: \(W_{\mathrm{elét}} = -\Delta U = U_A - U_B\).</div>
+   </div>
+   <div class="card cp">
+    <div class="clbl cp">Relação com a energia potencial</div>
+    <div class="eqbox pur">$$W_{\mathrm{elét}} = -\Delta U = -(U_B - U_A)$$</div>
+    <div class="eqdesc">A força elétrica realiza trabalho positivo quando a energia potencial diminui (análogo à força gravitacional: \(W_g = -\Delta U_g = -mg\Delta h\)).</div>
+   </div>
+  </div>
+  <div class="alert al">
+   <strong>Regra de sinais:</strong><br>
+   • \(W > 0\) → força favorece o movimento → \(U\) diminui → carga move-se de maior para menor \(V\) (se \(q>0\)).<br>
+   • \(W < 0\) → força opõe-se ao movimento → \(U\) aumenta → precisa-se de agente externo.
+  </div>
+  <div class="calc">
+   <div class="calch">⚡ Calculadora — Trabalho e Variação de Energia Potencial</div>
+   <div class="calcg">
+    <div class="cfield"><label>q (μC)</label><input type="number" id="twQ" value="2" step="0.1"></div>
+    <div class="cfield"><label>V_A (Volts)</label><input type="number" id="twVA" value="100"></div>
+    <div class="cfield"><label>V_B (Volts)</label><input type="number" id="twVB" value="20"></div>
+   </div>
+   <button class="cbtn2" onclick="calcTW()">Calcular W e ΔU</button>
+   <div class="cres" id="resTW">—</div>
+  </div>
+ </div>
+
+ <!-- Conservação -->
+ <div id="caso-en-cons" class="cpanel">
+  <div class="card ca">
+   <div class="clbl ca">Conservação da Energia Mecânica <span class="badge princ">PRINCÍPIO</span></div>
+   <div class="eqbox big">$$K_A + U_A = K_B + U_B \implies \frac{1}{2}mv_A^2 + q\,V_A = \frac{1}{2}mv_B^2 + q\,V_B$$</div>
+   <div class="eqdesc">Quando apenas a força elétrica realiza trabalho, a energia mecânica total (cinética + potencial) se conserva. Isso é análogo ao plano inclinado com gravidade, substituindo \(mgh\) por \(qV\).</div>
+  </div>
+  <div class="prose">
+   <p><strong>Dedução:</strong> pelo teorema trabalho-energia, \(W_{\mathrm{total}} = \Delta K\). Se a força elétrica é a única força, \(W_{\mathrm{elét}} = \Delta K\). Mas \(W_{\mathrm{elét}} = -\Delta U\), portanto \(-\Delta U = \Delta K\), ou seja \(\Delta K + \Delta U = 0\), o que é equivalente a \(K + U = \mathrm{constante}\).</p>
+   <p><strong>Aceleração de partículas:</strong> partindo do repouso (\(v_A = 0\)), a velocidade final é:</p>
+  </div>
+  <div class="eqbox big">$$v_B = \sqrt{\frac{2\,q\,(V_A - V_B)}{m}} = \sqrt{\frac{2\,|q|\,|\Delta V|}{m}}$$</div>
+  <div class="alert ag"><strong>Elétron-Volt (eV):</strong> na física de partículas, usa-se a unidade \(\mathrm{eV}\). Um elétron acelerado por \(1\,\mathrm{V}\) ganha exatamente \(1\,\mathrm{eV} = 1{,}602\times10^{-19}\,\mathrm{J}\).</div>
+  <div class="calc">
+   <div class="calch">⚡ Calculadora — Velocidade Final por Aceleração Elétrica</div>
+   <div class="calcg">
+    <div class="cfield"><label>q (μC)</label><input type="number" id="cvQ" value="1" step="0.01"></div>
+    <div class="cfield"><label>m (kg)</label><input type="number" id="cvM" value="1e-26" step="1e-28"></div>
+    <div class="cfield"><label>|ΔV| (Volts)</label><input type="number" id="cvDV" value="1000"></div>
+   </div>
+   <button class="cbtn2" onclick="calcCV()">Calcular v</button>
+   <div class="cres" id="resCV">—</div>
+  </div>
+ </div>
+
+ <!-- Sistema de N cargas -->
+ <div id="caso-en-sist" class="cpanel">
+  <div class="card ca">
+   <div class="clbl ca">Energia total de um sistema de N cargas</div>
+   <div class="eqbox big">$$U_{\mathrm{total}} = \sum_{i < j}\,k\,\frac{q_i\,q_j}{r_{ij}}$$</div>
+   <div class="eqdesc">Soma-se sobre todos os pares \((i,j)\) com \(i < j\) para não contar duas vezes. Para 3 cargas: \(U_{12} + U_{13} + U_{23}\). Para 4 cargas: 6 pares. Em geral, para \(N\) cargas há \(N(N-1)/2\) pares.</div>
+  </div>
+  <div class="alert ag"><strong>Significado físico:</strong> \(U_{\mathrm{total}}\) é o trabalho que um agente externo deve realizar para montar o sistema, trazendo cada carga do infinito uma a uma (ou a energia liberada ao desmontar o sistema). Sistemas com \(U < 0\) são estáveis — são ligados eletrostaticamente.</div>
+  <div class="calc">
+   <div class="calch">⚡ Calculadora — Energia do Par de Cargas</div>
+   <div class="calcg">
+    <div class="cfield"><label>q₁ (μC)</label><input type="number" id="epQ1" value="3" step="0.1"></div>
+    <div class="cfield"><label>q₂ (μC)</label><input type="number" id="epQ2" value="-2" step="0.1"></div>
+    <div class="cfield"><label>r (m)</label><input type="number" id="epR" value="0.05" step="0.001" min="0.001"></div>
+   </div>
+   <button class="cbtn2" onclick="calcEP()">Calcular U</button>
+   <div class="cres" id="resEP">—</div>
+  </div>
+ </div>
+
+ <!-- Capacitor -->
+ <div id="caso-en-cap" class="cpanel">
+  <div class="g2">
+   <div class="card ca">
+    <div class="clbl ca">Energia armazenada no capacitor</div>
+    <div class="eqbox big">$$U = \frac{1}{2}\,C\,V^2 = \frac{Q^2}{2C} = \frac{Q\,V}{2}$$</div>
+    <div class="eqdesc">Três formas equivalentes, onde \(C\) é a capacitância (Farad = C/V), \(V\) é a ddp e \(Q = CV\) é a carga armazenada.</div>
+   </div>
+   <div class="card cg">
+    <div class="clbl cg">Densidade de energia no campo</div>
+    <div class="eqbox grn">$$u = \frac{U}{\text{Vol}} = \frac{1}{2}\,\varepsilon_0\,E^2 \quad \left[\frac{\mathrm{J}}{\mathrm{m^3}}\right]$$</div>
+    <div class="eqdesc">A energia está distribuída no campo elétrico entre as placas, com densidade proporcional a \(E^2\). Esse conceito generaliza-se para qualquer campo elétrico.</div>
+   </div>
+  </div>
+  <div class="simwrap">
+   <div class="simtop"><span class="simtitle">Simulação — Energia e Campo no Capacitor</span></div>
+   <canvas id="cvCapacitor" width="700" height="280"></canvas>
+   <div class="simctrl">
+    <div class="ctrl">
+     <div class="ctlbl">C (μF) <span class="ctval" id="vCapC">100</span></div>
+     <input type="range" id="sCapC" min="10" max="500" value="100" step="10" oninput="drawCapacitor()">
+    </div>
+    <div class="ctrl">
+     <div class="ctlbl">V (Volts) <span class="ctval" id="vCapV">12</span></div>
+     <input type="range" id="sCapV" min="1" max="100" value="12" step="1" oninput="drawCapacitor()">
+    </div>
+   </div>
+  </div>
+  <div class="calc">
+   <div class="calch">⚡ Calculadora — Energia no Capacitor</div>
+   <div class="calcg">
+    <div class="cfield"><label>C (μF)</label><input type="number" id="ccC" value="100"></div>
+    <div class="cfield"><label>V (Volts)</label><input type="number" id="ccV" value="12" step="0.1"></div>
+   </div>
+   <button class="cbtn2" onclick="calcCC()">Calcular U e Q</button>
+   <div class="cres" id="resCC">—</div>
+  </div>
+ </div>
+
+ <!-- Aceleração -->
+ <div id="caso-en-acel" class="cpanel">
+  <div class="prose">
+   <p><strong>Acelerador de partículas:</strong> uma partícula carregada liberada do repouso num campo elétrico tem toda a sua energia fornecida pelo campo. Usando conservação de energia:</p>
+  </div>
+  <div class="eqbox big">$$\underbrace{\frac{1}{2}mv^2}_{\Delta K} = \underbrace{q\,\Delta V}_{\text{trabalho elétrico}} \implies v = \sqrt{\frac{2q\Delta V}{m}}$$</div>
+  <div class="alert ao"><strong>Acelerador CRT (tubo de raios catódicos):</strong> o televisor antigo acelerava elétrons entre duas placas. Com \(q = 1{,}6\times10^{-19}\ \mathrm{C}\), \(m_e = 9{,}1\times10^{-31}\ \mathrm{kg}\) e \(\Delta V = 10\,\mathrm{kV}\): \(v = \sqrt{2\times1{,}6\times10^{-19}\times10^4/(9{,}1\times10^{-31})} \approx 5{,}9\times10^7\ \mathrm{m/s}\) — cerca de 20% da velocidade da luz!</div>
+  <div class="eqbox big">$$v = \sqrt{\frac{2\,e\,V_{\mathrm{acelerador}}}{m_e}} = \sqrt{\frac{2 \times 1{,}6\times10^{-19}\times V}{9{,}1\times10^{-31}}}$$</div>
+ </div>
+
+</div></div>
+
+<!-- ══════════════════════════════════════ RESUMO ══ -->
+<div id="resumo" class="page">
+<div class="wrap">
+ <div class="hero">
+  <div class="htag">Referência Rápida</div>
+  <h1>Resumo e <em>Relações</em></h1>
+  <p>Todas as equações eletrostáticas em um só lugar. O segredo está em identificar o tipo de campo e qual grandeza é pedida — então escolher a equação adequada.</p>
+ </div>
+
+ <div class="stitle">Mapa de relações</div>
+ <div class="g2">
+  <div class="card ca"><div class="clbl ca">Campo → Força</div>
+   <div class="eqbox big">$$\vec{F} = q\,\vec{E}$$</div>
+   <p class="prose">Conhecendo o campo, a força sobre qualquer carga \(q\) é imediata.</p>
+  </div>
+  <div class="card cg"><div class="clbl cg">Campo → Potencial (uniforme)</div>
+   <div class="eqbox grn">$$\Delta V = -E\cdot d \quad \Leftrightarrow \quad E = \frac{|\Delta V|}{d}$$</div>
+   <p class="prose">O campo é a "inclinação" do potencial: quanto mais rápido \(V\) varia, mais intenso o campo.</p>
+  </div>
+  <div class="card cp"><div class="clbl cp">Potencial → Energia</div>
+   <div class="eqbox pur">$$U = q\,V$$</div>
+   <p class="prose">A energia potencial é simplesmente o produto da carga pelo potencial no ponto.</p>
+  </div>
+  <div class="card co"><div class="clbl co">Energia → Trabalho</div>
+   <div class="eqbox" style="border-color:rgba(251,146,60,.28);background:rgba(251,146,60,.04);">$$W_{A\to B} = -\Delta U = U_A - U_B = q(V_A - V_B)$$</div>
+   <p class="prose">O trabalho da força elétrica é a queda de energia potencial.</p>
+  </div>
+ </div>
+
+ <div class="stitle">Tabela geral de equações</div>
+ <div style="overflow-x:auto;background:var(--card);border:1px solid var(--b1);border-radius:13px;padding:1.2rem;">
+  <table class="stbl">
+   <thead>
+    <tr><th>Grandeza</th><th>Caso</th><th>Equação</th><th>Unidade</th></tr>
+   </thead>
+   <tbody>
+    <tr><td>Força \(F\)</td><td>Entre duas cargas</td><td>\(F = k|q_1||q_2|/r^2\)</td><td>N</td></tr>
+    <tr><td>Força \(\vec{F}\)</td><td>Via campo</td><td>\(\vec{F} = q\vec{E}\)</td><td>N</td></tr>
+    <tr><td>Campo \(E\)</td><td>Definição</td><td>\(E = F/q_0\)</td><td>N/C = V/m</td></tr>
+    <tr><td>Campo \(E\)</td><td>Carga pontual</td><td>\(E = k|Q|/r^2\)</td><td>N/C</td></tr>
+    <tr><td>Campo \(E\)</td><td>Uniforme (capacitor)</td><td>\(E = V/d = \sigma/\varepsilon_0\)</td><td>V/m</td></tr>
+    <tr><td>Campo \(E\)</td><td>Plano infinito</td><td>\(E = \sigma/(2\varepsilon_0)\)</td><td>V/m</td></tr>
+    <tr><td>Campo \(\vec{E}\)</td><td>Superposição</td><td>\(\vec{E} = \sum_i \vec{E}_i\)</td><td>N/C</td></tr>
+    <tr><td>Potencial \(V\)</td><td>Carga pontual</td><td>\(V = kQ/r\)</td><td>V</td></tr>
+    <tr><td>Potencial \(V\)</td><td>Campo uniforme</td><td>\(\Delta V = E\cdot d\)</td><td>V</td></tr>
+    <tr><td>Potencial \(V\)</td><td>Superposição</td><td>\(V = \sum_i kQ_i/r_i\)</td><td>V</td></tr>
+    <tr><td>Energia \(U\)</td><td>Carga em potencial</td><td>\(U = qV\)</td><td>J</td></tr>
+    <tr><td>Energia \(U\)</td><td>Par de cargas</td><td>\(U = kq_1q_2/r\)</td><td>J</td></tr>
+    <tr><td>Energia \(U\)</td><td>Capacitor</td><td>\(U = \tfrac{1}{2}CV^2\)</td><td>J</td></tr>
+    <tr><td>Trabalho \(W\)</td><td>Força elétrica A→B</td><td>\(W = q(V_A - V_B) = -\Delta U\)</td><td>J</td></tr>
+    <tr><td>Conservação</td><td>Energia mecânica</td><td>\(K_A + U_A = K_B + U_B\)</td><td>J</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="stitle">Grandezas, natureza e unidades</div>
+ <div style="overflow-x:auto;background:var(--card);border:1px solid var(--b1);border-radius:13px;padding:1.2rem;">
+  <table class="stbl">
+   <thead><tr><th>Grandeza</th><th>Símbolo</th><th>Natureza</th><th>Unidade SI</th><th>Obs.</th></tr></thead>
+   <tbody>
+    <tr><td>Força elétrica</td><td>\(F\)</td><td>Vetorial</td><td>Newton (N)</td><td>Atração ou repulsão</td></tr>
+    <tr><td>Campo elétrico</td><td>\(E\)</td><td>Vetorial</td><td>N/C = V/m</td><td>Sempre ≥ 0 (módulo)</td></tr>
+    <tr><td>Potencial elétrico</td><td>\(V\)</td><td>Escalar</td><td>Volt (V = J/C)</td><td>Pode ser + ou −</td></tr>
+    <tr><td>Energia potencial</td><td>\(U\)</td><td>Escalar</td><td>Joule (J)</td><td>Pode ser + ou −</td></tr>
+    <tr><td>Trabalho elétrico</td><td>\(W\)</td><td>Escalar</td><td>Joule (J)</td><td>\(W = -\Delta U\)</td></tr>
+    <tr><td>Capacitância</td><td>\(C\)</td><td>Escalar</td><td>Farad (F = C/V)</td><td>Sempre ≥ 0</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="stitle">Como escolher a equação correta</div>
+ <div class="alert al">
+  <strong>1. Identifique o tipo de campo:</strong> carga(s) pontual(is) → use \(E = kQ/r^2\) e \(V = kQ/r\). Capacitor/campo uniforme → use \(E = V/d\) e \(\Delta V = Ed\).
+ </div>
+ <div class="alert ap">
+  <strong>2. Identifique a grandeza pedida:</strong> módulo de força → Coulomb. Direção do campo → vetor. Trabalho ou energia → escalar. Velocidade após aceleração → conservação de energia.
+ </div>
+ <div class="alert ag">
+  <strong>3. Superposição:</strong> múltiplas cargas? Para o campo, some vetorialmente. Para o potencial, some algebricamente (muito mais fácil!). Para a energia, some por pares.
+ </div>
+ <div class="alert ao">
+  <strong>4. Sinais e unidades:</strong> sempre converta cargas para Coulombs (1 μC = 10⁻⁶ C), distâncias para metros e verifique o sinal antes de afirmar se a força é atrativa ou repulsiva.
+ </div>
+
+</div></div>
+
+</main>
+
+<footer>
+ Eletrostática Interativa · Material Educativo de Física · KaTeX & Canvas
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   NAVEGAÇÃO
+══════════════════════════════════════════════════════ */
+function goTo(id, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.t-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  setTimeout(()=>drawAll(id), 80);
+}
+function goToByName(id){
+  const idx={campo:1,forca:2,potencial:3,energia:4,resumo:5};
+  const btns=document.querySelectorAll('.t-btn');
+  goTo(id, btns[idx[id]]);
+}
+function caseSwitch(sect, cas, btn){
+  document.querySelectorAll(`[id^="caso-${sect}-"]`).forEach(p=>p.classList.remove('active'));
+  btn.parentElement.querySelectorAll('.cbtn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(`caso-${sect}-${cas}`).classList.add('active');
+  btn.classList.add('active');
+  setTimeout(()=>drawAll(document.querySelector('.page.active').id),60);
+}
+
+/* ══════════════════════════════════════════════════════
+   UTILITÁRIOS DE CANVAS
+══════════════════════════════════════════════════════ */
+const K=9e9;
+function prepCanvas(id){
+  const c=document.getElementById(id); if(!c)return null;
+  const pw=c.parentElement.clientWidth-40;
+  c.width=Math.min(700,pw); return c.getContext('2d');
+}
+function arrow(ctx,x1,y1,x2,y2,col,hw=8){
+  const ang=Math.atan2(y2-y1,x2-x1);
+  ctx.fillStyle=col;
+  ctx.beginPath();
+  ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-hw*Math.cos(ang-0.38),y2-hw*Math.sin(ang-0.38));
+  ctx.lineTo(x2-hw*Math.cos(ang+0.38),y2-hw*Math.sin(ang+0.38));
+  ctx.closePath(); ctx.fill();
+}
+function charge(ctx,x,y,r,q){
+  const col=q>=0?'#60a5fa':'#f87171';
+  ctx.beginPath(); ctx.arc(x,y,r,0,2*Math.PI);
+  const grd=ctx.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);
+  grd.addColorStop(0,'white'); grd.addColorStop(1,col);
+  ctx.fillStyle=grd; ctx.fill();
+  ctx.strokeStyle=q>=0?'#3b82f6':'#ef4444'; ctx.lineWidth=1.5; ctx.stroke();
+  ctx.fillStyle='#05080f'; ctx.font=`bold ${r*.85}px sans-serif`;
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(q>=0?'+':'−',x,y+0.5);
+}
+function clearC(ctx,W,H){
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#07090f'; ctx.fillRect(0,0,W,H);
+}
+function label(ctx,txt,x,y,col='#94a3b8',size=11){
+  ctx.fillStyle=col; ctx.font=`${size}px 'DM Sans',sans-serif`;
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(txt,x,y);
+}
+
+/* ══════════════════════════════════════════════════════
+   1) CAMPO PONTUAL — linhas de campo melhoradas
+══════════════════════════════════════════════════════ */
+function drawCampoPontual(){
+  const ctx=prepCanvas('cvCampoPontual'); if(!ctx)return;
+  const W=ctx.canvas.width,H=ctx.canvas.height;
+  clearC(ctx,W,H);
+  const Q=parseInt(document.getElementById('sCPQ').value);
+  document.getElementById('vCPQ').textContent=(Q>0?'+':'')+Q+' μC';
+  const cx=W/2,cy=H/2;
+  const sign=Q>=0?1:-1;
+  const col=Q>=0?'#60a5fa':'#f87171';
+  const nLines=20;
+  for(let i=0;i<nLines;i++){
+    const ang=(2*Math.PI*i)/nLines;
+    let x=cx+24*Math.cos(ang), y=cy+24*Math.sin(ang);
+    ctx.beginPath(); ctx.moveTo(x,y);
+    let prevX=x,prevY=y;
+    for(let s=0;s<300;s++){
+      const dx=x-cx,dy=y-cy,r=Math.sqrt(dx*dx+dy*dy);
+      if(r>Math.min(W,H)*.47||r<1)break;
+      const stepSize=Math.min(6,r*.12);
+      x+=sign*(dx/r)*stepSize; y+=sign*(dy/r)*stepSize;
+      ctx.lineTo(x,y);
+      // arrowhead at specific steps
+      if(s===30||s===80){
+        const dist=Math.sqrt((x-prevX)**2+(y-prevY)**2);
+        if(dist>1){
+          // draw arrow inline
+          const ax=x,ay=y,bx=prevX+(x-prevX)*.5,by=prevY+(y-prevY)*.5;
+          const a2=Math.atan2(y-prevY,x-prevX);
+          ctx.fillStyle=col+'cc';
+          ctx.beginPath();
+          ctx.moveTo(ax,ay);
+          ctx.lineTo(ax-6*Math.cos(a2-.35),ay-6*Math.sin(a2-.35));
+          ctx.lineTo(ax-6*Math.cos(a2+.35),ay-6*Math.sin(a2+.35));
+          ctx.closePath(); ctx.fill();
+          prevX=x; prevY=y;
+        }
+      }
+    }
+    // strength-based color: brighter near charge
+    const initR=24;
+    const alpha=Math.max(0.15,Math.min(0.85,0.85-0.025*i));
+    ctx.strokeStyle=col+Math.round(alpha*255).toString(16).padStart(2,'0');
+    ctx.lineWidth=1.4; ctx.stroke();
+  }
+  // Equipotential circles
+  const rads=[40,65,95,130,170];
+  rads.forEach((r,i)=>{
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,2*Math.PI);
+    ctx.strokeStyle='rgba(167,139,250,0.25)';
+    ctx.setLineDash([3,5]); ctx.lineWidth=1; ctx.stroke();
+    ctx.setLineDash([]);
+    const Vval=(K*Q*1e-6/r).toFixed(0);
+    ctx.fillStyle='rgba(167,139,250,.6)'; ctx.font='9px monospace';
+    ctx.textAlign='left'; ctx.textBaseline='middle';
+    ctx.fillText(`V=${Vval} V`,cx+r+4,cy);
+  });
+  charge(ctx,cx,cy,20,Q);
+  label(ctx,`Q = ${Q>0?'+':''}${Q} μC`,cx,H-12,'#64748b',11);
+  label(ctx,'— equipotenciais (V)    → campo (E)',cx,H-24,'#475569',9);
+}
+
+/* ══════════════════════════════════════════════════════
+   2) CAMPO UNIFORME
+══════════════════════════════════════════════════════ */
+function drawCampoUnif(){
+  const ctx=prepCanvas('cvCampoUnif'); if(!ctx)return;
+  const W=ctx.canvas.width,H=ctx.canvas.height;
+  clearC(ctx,W,H);
+  const V=parseInt(document.getElementById('sCUV').value);
+  const d=parseInt(document.getElementById('sCUD').value)/100;
+  const E=V/d;
+  document.getElementById('vCUV').textContent=V+' V';
+  document.getElementById('vCUD').textContent=(d*100).toFixed(0)+' cm';
+  const px1=70,px2=W-70,midy=H/2,plateH=H-60;
+
+  // Gradient background (left=+, right=-)
+  const grd=ctx.createLinearGradient(px1,0,px2,0);
+  grd.addColorStop(0,'rgba(96,165,250,.06)');
+  grd.addColorStop(1,'rgba(248,113,113,.06)');
+  ctx.fillStyle=grd; ctx.fillRect(px1,30,px2-px1,H-60);
+
+  // Plates
+  function plate(x,col,charges){
+    ctx.fillStyle=col+'66'; ctx.fillRect(x-8,30,16,H-60);
+    ctx.strokeStyle=col; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(x,30); ctx.lineTo(x,H-30); ctx.stroke();
+    ctx.fillStyle=col; ctx.font='12px monospace';
+    for(let y=55;y<H-40;y+=28) ctx.fillText(charges,x-5,y);
+  }
+  plate(px1,'#60a5fa','+');
+  plate(px2,'#f87171','−');
+
+  // Field lines with arrows
+  const nl=7;
+  for(let i=0;i<nl;i++){
+    const y=50+i*(H-100)/(nl-1);
+    ctx.strokeStyle='rgba(96,165,250,.7)'; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.moveTo(px1+12,y); ctx.lineTo(px2-12,y); ctx.stroke();
+    arrow(ctx,px1+12,y,px2-12,y,'rgba(96,165,250,.9)');
+    const mid=(px1+px2)/2;
+    arrow(ctx,mid-5,y,mid+5,y,'rgba(96,165,250,.7)',6);
+  }
+
+  // Equipotential lines
+  const nEq=6;
+  for(let i=1;i<nEq;i++){
+    const x=px1+i*(px2-px1)/nEq;
+    ctx.setLineDash([3,5]);
+    ctx.strokeStyle='rgba(167,139,250,.4)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(x,20); ctx.lineTo(x,H-20); ctx.stroke();
+    ctx.setLineDash([]);
+    const Vhere=(V-i*V/nEq).toFixed(0);
+    ctx.fillStyle='rgba(167,139,250,.7)'; ctx.font='9px monospace';
+    ctx.textAlign='center'; ctx.fillText(Vhere+'V',x,14);
+  }
+
+  // Labels plates
+  label(ctx,'+V = '+V+'V',px1,H-10,'#60a5fa',10);
+  label(ctx,'0V',px2,H-10,'#f87171',10);
+  label(ctx,`E = V/d = ${V}/${(d*100).toFixed(0)}cm = ${E.toFixed(1)} V/m`,W/2,H-10,'#94a3b8',11);
+}
+
+/* ══════════════════════════════════════════════════════
+   3) CAMPO SUPERPOSIÇÃO (setas no grid)
+══════════════════════════════════════════════════════ */
+function drawCampoSuper(){
+  const ctx=prepCanvas('cvCampoSuper'); if(!ctx)return;
+  const W=ctx.canvas.width,H=ctx.canvas.height;
+  clearC(ctx,W,H);
+  const Q1=parseInt(document.getElementById('sCSQ1').value);
+  const Q2=parseInt(document.getElementById('sCSQ2').value);
+  document.getElementById('vCSQ1').textContent=(Q1>0?'+':'')+Q1;
+  document.getElementById('vCSQ2').textContent=(Q2>0?'+':'')+Q2;
+  const c1x=W*.3,c2x=W*.7,cy=H/2;
+
+  // Vector field grid
+  const step=34;
+  for(let px=step/2;px<W;px+=step){
+    for(let py=step/2;py<H;py+=step){
+      const d1=Math.sqrt((px-c1x)**2+(py-cy)**2);
+      const d2=Math.sqrt((px-c2x)**2+(py-cy)**2);
+      if(d1<24||d2<24) continue;
+      const ex=Q1*(px-c1x)/d1**2+Q2*(px-c2x)/d2**2;
+      const ey=Q1*(py-cy)/d1**2+Q2*(py-cy)/d2**2;
+      const mag=Math.sqrt(ex*ex+ey*ey)||1;
+      // Color by magnitude (log scale)
+      const norm=Math.min(1,Math.log10(1+mag*2e-3)/3);
+      const r=Math.round(norm*200); const b=Math.round((1-norm)*200);
+      const len=Math.min(16,7+norm*10);
+      const ux=ex/mag,uy=ey/mag;
+      const x2=px+ux*len,y2=py+uy*len;
+      ctx.strokeStyle=`rgba(${r},150,${b},0.65)`; ctx.lineWidth=1.1;
+      ctx.beginPath(); ctx.moveTo(px-ux*3,py-uy*3); ctx.lineTo(x2,y2); ctx.stroke();
+      arrow(ctx,x2-ux*4,y2-uy*4,x2,y2,`rgba(${r},150,${b},0.8)`,5);
+    }
+  }
+  charge(ctx,c1x,cy,20,Q1);
+  charge(ctx,c2x,cy,20,Q2);
+  label(ctx,`Q₁=${Q1>0?'+':''}${Q1}μC`,c1x,cy+34,'#94a3b8',10);
+  label(ctx,`Q₂=${Q2>0?'+':''}${Q2}μC`,c2x,cy+34,'#94a3b8',10);
+  label(ctx,'Cor: azul=campo fraco → vermelho=campo forte',W/2,H-10,'#475569',9);
+}
+
+/* ══════════════════════════════════════════════════════
+   4) FORÇA — REPULSÃO
+══════════════════════════════════════════════════════ */
+function drawForcaRep(){
+  const ctx=prepCanvas('cvForcaRep'); if(!ctx)return;
+  const W=ctx.canvas.width,H=ctx.canvas.height;
+  clearC(ctx,W,H);
+  const q=parseInt(document.getElementById('sFRQ').value);
+  const r=parseInt(document.getElementById('sFRD').value)/100;
+  document.getElementById('vFRQ').textContent=q+' μC';
+  document.getElementById('vFRD').textContent=`${(r*100).toFixed(0)} cm`;
+  const F=K*(q*1e-6)**2/r**2;
+  const cx=W/2,cy=H/2,sep=85;
+  const arrowLen=Math.min(100,20+F*3e-3);
+  // Force arrows (orange)
+  const aw=2.5;
+  ctx.strokeStyle='#fb923c'; ctx.lineWidth=aw;
+  ctx.beginPath(); ctx.moveTo(cx-sep-20,cy); ctx.lineTo(cx-sep-20-arrowLen,cy); ctx.stroke();
+  arrow(ctx,cx-sep-22,cy,cx-sep-22-arrowLen,cy,'#fb923c',10);
+  ctx.beginPath(); ctx.moveTo(cx+sep+20,cy); ctx.lineTo(cx+sep+20+arrowLen,cy); ctx.stroke();
+  arrow(ctx,cx+sep+22,cy,cx+sep+22+arrowLen,cy,'#fb923c',10);
+  // Labels
+  label(ctx,'F₁',cx-sep-22-arrowLen/2,cy-16,'#fb923c',12);
+  label(ctx,'F₂',cx+sep+22+arrowLen/2,cy-16,'#fb923c',12);
+  // Charges
+  charge(ctx,cx-sep,cy,22,+q);
+  charge(ctx,cx+sep,cy,22,+q);
+  label(ctx,`+${q} μC`,cx-sep,cy+38,'#94a3b8',11);
+  label(ctx,`+${q} μC`,cx+sep,cy+38,'#94a3b8',11);
+  // Distance
+  ctx.strokeStyle='rgba(148,163,184,.3)'; ctx.lineWidth=1;
+  ctx.setLineDash([3,4]);
+  ctx.beginPath(); ctx.moveTo(cx-sep,cy-36); ctx.lineTo(cx+sep,cy-36); ctx.stroke();
+  ctx.setLineDash([]);
+  label(ctx,`r = ${(r*100).toFixed(0)} cm`,cx,cy-48,'#64748b',10);
+  // Force magnitude
+  const fStr=F<1e-3?F.toExponential(2):F.toFixed(4);
+  label(ctx,`F = k·q²/r² = ${fStr} N (Repulsiva)`,cx,H-12,'#94a3b8',11);
+}
+
+/* ══════════════════════════════════════════════════════
+   5) FORÇA — ATRAÇÃO
+══════════════════════════════════════════════════════ */
+function drawForcaAtr(){
+  const ctx=prepCanvas('cvForcaAtr'); if(!ctx)return;
+  const W=ctx.canvas.width,H=ctx.canvas.height;
+  clearC(ctx,W,H);
+  const q=parseInt(document.getElementById('sFAQ').value);
+  const r=parseInt(document.getElementById('sFAD').value)/100;
+  document.getElementById('vFAQ').textContent=q+' μC';
+  document.getElementById('vFAD').textContent=`${(r*100).toFixed(0)} cm`;
+  const F=K*(q*1e-6)**2/r**2;
+  const cx=W/2,cy=H/2,sep=85;
+  const arrowLen=Math.min(100,20+F*3e-3);
+  ctx.strokeStyle='#34d399'; ctx.lineWidth=2.5;
+  ctx.beginPath(); ctx.moveTo(cx-sep-20,cy); ctx.lineTo(cx-sep-20+arrowLen,cy); ctx.stroke();
+  arrow(ctx,cx-sep-22,cy,cx-sep-22+arrowLen,cy,'#34d399',10);
+  ctx.beginPath(); ctx.moveTo(cx+sep+20,cy); ctx.lineTo(cx+sep+20-arrowLen,cy); ctx.stroke();
+  arrow(ctx,cx+sep+22,cy,cx+sep+22-arrowLen,cy,'#34d399',10);
+  label(ctx,'F₁ →',cx-sep-22+arrowLen/2,cy-16,'#34d399',12);
+  label(ctx,'← F₂',cx+sep+22-arrowLen/2,cy-16,'#34d399',12);
+  charge(ctx,cx-sep,cy,22,+q);
+  charge(ctx,cx+sep,cy,22,-q);
+  label(ctx,`+${q} μC`,cx-sep,cy+38,'#94a3b8',11);
+  label(ctx,`−${q} μC`,cx+sep,cy+38,'#94a3b8',11);
+  ctx.strokeStyle='rgba(148,163,184,.3)'; ctx.lineWidth=1; ctx.setLineDash([3,4]);
+  ctx.beginPath(); ctx.moveTo(cx-sep,cy-36); ctx.lineTo(cx+sep,cy-36); ctx.stroke();
+  ctx.setLineDash([]);
+  label(ctx,`r = ${(r*100).toFixed(0)} cm`,cx,cy-48,'#64748b',10);
+  const fStr=F<1e-3?F.toExponential(2):F.toFixed(4);
+  label(ctx,`F = k·q²/r² = ${fStr} N (Atrativa)`,cx,H-12,'#94a3b8',11);
+}
+
+/* ══════════════════════════════════════════════════════
+   6) POTENCIAL PONTUAL — mapa de cores + equipotenciais
+══════════════════════════════════════════════════════ */
+function drawPotPontual(){
+  const ctx=prepCanvas('cvPotPontual'); if(!ctx)return;
+  const W=ctx.canvas.width,H=ctx.canvas.height;
+  const Q=parseInt(document.getElementById('sPPQ').value);
+  document.getElementById('vPPQ').textContent=(Q>0?'+':'')+Q+' μC';
+  const cx=W/2,cy=H/2;
+  clearC(ctx,W,H);
+
+  // Pixel-based potential heatmap
+  const img=ctx.createImageData(W,H);
+  const scale=0.004; // pixel → meter
+  for(let x=0;x<W;x++){
+    for(let y=0;y<H;y++){
+      const dx=(x-cx)*scale,dy=(y-cy)*scale;
+      const r=Math.sqrt(dx*dx+dy*dy)||0.001;
+      const V=K*(Q*1e-6)/r; // potential
+      const norm=Math.tanh(V/3e5); // normalize to [-1,1]
+      let R,G,B;
+      if(norm>0){ // positive V → blue tones
+        R=Math.round(7+norm*40);
+        G=Math.round(9+norm*80);
+        B=Math.round(15+norm*180);
+      } else { // negative V → red tones
+        R=Math.round(7+(-norm)*180);
+        G=Math.round(9+(-norm)*30);
+        B=Math.round(15+(-norm)*30);
+      }
+      const i=(y*W+x)*4;
+      img.data[i]=R; img.data[i+1]=G; img.data[i+2]=B; img.data[i+3]=220;
+    }
+  }
+  ctx.putImageData(img,0,0);
+
+  // Equipotential circles
+  const Vlevels=Q>=0?[50000,150000,300000,500000,800000]:[-50000,-150000,-300000,-500000,-800000];
+  Vlevels.forEach(Vl=>{
+    const r=(K*Math.abs(Q*1e-6)/Math.abs(Vl))/scale;
+    if(r>10&&r<Math.min(W,H)/2){
+      ctx.beginPath(); ctx.arc(cx,cy,r,0,2*Math.PI);
+      ctx.strokeStyle='rgba(255,255,255,0.35)'; ctx.lineWidth=1; ctx.setLineDash([3,4]); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle='rgba(255,255,255,.6)'; ctx.font='9px monospace'; ctx.textAlign='left';
+      ctx.fillText((Vl/1000).toFixed(0)+'kV',cx+r+2,cy);
+    }
+  });
+
+  // Field lines
+  const nL=16;
+  for(let i=0;i<nL;i++){
+    const ang=(2*Math.PI*i)/nL;
+    let x=cx+28*Math.cos(ang),y=cy+28*Math.sin(ang);
+    const sign=Q>=0?1:-1;
+    ctx.beginPath(); ctx.moveTo(x,y);
+    for(let s=0;s<250;s++){
+      const dx=x-cx,dy=y-cy,r2=dx*dx+dy*dy,r=Math.sqrt(r2);
+      if(r>Math.min(W,H)*.47||r<1)break;
+      const st=Math.min(5,r*.1);
+      x+=sign*(dx/r)*st; y+=sign*(dy/r)*st;
+      ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle='rgba(255,255,255,0.5)'; ctx.lineWidth=1.2; ctx.stroke();
+  }
+
+  charge(ctx,cx,cy,20,Q);
+  label(ctx,`Q = ${Q>0?'+':''}${Q} μC`,cx,H-14,'rgba(255,255,255,.5)',11);
+  label(ctx,'Cor: azul=V>0 (carga+)  vermelho=V<0 (carga−)  linhas brancas: equipotenciais',cx,H-4,'rgba(255,255,255,.3)',9);
+}
+
+/* ══════════════════════════════════════════════════════
+   7) EQUIPOTENCIAIS de 2 cargas
+══════════════════════════════════════════════════════ */
+function drawEquip(){
+  const ctx=prepCanvas('cvEquip'); if(!ctx)return;
+  const W=ctx.canvas.width,H=ctx.canvas.height;
+  const Q1=parseInt(document.getElementById('sEQ1').value);
+  const Q2=parseInt(document.getElementById('sEQ2').value);
+  document.getElementById('vEQ1').textContent=(Q1>0?'+':'')+Q1;
+  document.getElementById('vEQ2').textContent=(Q2>0?'+':'')+Q2;
+  const c1x=W*.33,c2x=W*.67,cy=H/2;
+  clearC(ctx,W,H);
+
+  // Heatmap
+  const img=ctx.createImageData(W,H);
+  const scale=0.005;
+  for(let x=0;x<W;x++){
+    for(let y=0;y<H;y++){
+      const d1=Math.sqrt((x-c1x)**2+(y-cy)**2)*scale||.001;
+      const d2=Math.sqrt((x-c2x)**2+(y-cy)**2)*scale||.001;
+      const V=K*(Q1*1e-6)/d1+K*(Q2*1e-6)/d2;
+      const n=Math.tanh(V/2e5);
+      const R=n>0?7+n*20:7+(-n)*180;
+      const G=n>0?9+n*60:9+(-n)*20;
+      const B=n>0?15+n*160:15+(-n)*20;
+      const i=(y*W+x)*4;
+      img.data[i]=R; img.data[i+1]=G; img.data[i+2]=B; img.data[i+3]=210;
+    }
+  }
+  ctx.putImageData(img,0,0);
+
+  // Vector field arrows
+  const gs=36;
+  for(let px=gs/2;px<W;px+=gs){
+    for(let py=gs/2;py<H;py+=gs){
+      const d1=Math.sqrt((px-c1x)**2+(py-cy)**2); const d2=Math.sqrt((px-c2x)**2+(py-cy)**2);
+      if(d1<25||d2<25)continue;
+      const ex=Q1*(px-c1x)/d1**2+Q2*(px-c2x)/d2**2;
+      const ey=Q1*(py-cy)/d1**2+Q2*(py-cy)/d2**2;
+      const mag=Math.sqrt(ex*ex+ey*ey)||1;
+      const len=9,ux=ex/mag,uy=ey/mag;
+      ctx.strokeStyle='rgba(255,255,255,0.4)'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(px-ux*3,py-uy*3); ctx.lineTo(px+ux*len,py+uy*len); ctx.stroke();
+      arrow(ctx,px+ux*(len-4),py+uy*(len-4),px+ux*len,py+uy*len,'rgba(255,255,255,0.55)',4);
+    }
+  }
+
+  charge(ctx,c1x,cy,20,Q1);
+  charge(ctx,c2x,cy,20,Q2);
+  label(ctx,`Q₁=${Q1>0?'+':''}${Q1}μC`,c1x,cy+34,'rgba(255,255,255,.6)',10);
+  label(ctx,`Q₂=${Q2>0?'+':''}${Q2}μC`,c2x,cy+34,'rgba(255,255,255,.6)',10);
+  label(ctx,'Mapa de cores: azul=alto V, vermelho=baixo V   Setas: direção do campo',W/2,H-6,'rgba(255,255,255,.3)',9);
+}
+
+/* ══════════════════════════════════════════════════════
+   8) CAPACITOR — Energia
+══════════════════════════════════════════════════════ */
+function drawCapacitor(){
+  const ctx=prepCanvas('cvCapacitor'); if(!ctx)return;
+  const W=ctx.canvas.width,H=ctx.canvas.height;
+  clearC(ctx,W,H);
+  const C=parseInt(document.getElementById('sCapC').value)*1e-6;
+  const V=parseInt(document.getElementById('sCapV').value);
+  document.getElementById('vCapC').textContent=(C*1e6).toFixed(0);
+  document.getElementById('vCapV').textContent=V;
+  const U=0.5*C*V*V, Q2=C*V;
+  const px1=80,px2=W-80,cy=H/2,plateH=H-80;
+
+  // Gradient fill (energy stored between plates)
+  const energyAlpha=Math.min(0.4,U*1e3);
+  const grd=ctx.createLinearGradient(px1,0,px2,0);
+  grd.addColorStop(0,'rgba(96,165,250,.15)');
+  grd.addColorStop(0.5,`rgba(251,146,60,${energyAlpha})`);
+  grd.addColorStop(1,'rgba(248,113,113,.15)');
+  ctx.fillStyle=grd; ctx.fillRect(px1+12,40,px2-px1-24,H-80);
+
+  // Plates
+  ctx.fillStyle='rgba(96,165,250,.3)'; ctx.fillRect(px1-10,40,20,H-80);
+  ctx.strokeStyle='#60a5fa'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(px1,40); ctx.lineTo(px1,H-40); ctx.stroke();
+  ctx.fillStyle='rgba(248,113,113,.3)'; ctx.fillRect(px2-10,40,20,H-80);
+  ctx.strokeStyle='#f87171'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(px2,40); ctx.lineTo(px2,H-40); ctx.stroke();
+
+  // Field arrows
+  const nl=5;
+  for(let i=0;i<nl;i++){
+    const y=60+i*(H-120)/(nl-1);
+    ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.lineWidth=1.4;
+    ctx.beginPath(); ctx.moveTo(px1+14,y); ctx.lineTo(px2-14,y); ctx.stroke();
+    arrow(ctx,px1+14,y,px2-14,y,'rgba(255,255,255,.5)',7);
+  }
+
+  // Energy bar
+  const barX=W-55,barW=30,barMaxH=H-80;
+  const barH=Math.min(barMaxH,U*5e6);
+  ctx.fillStyle='rgba(52,211,153,.15)'; ctx.fillRect(barX,40,barW,barMaxH);
+  ctx.fillStyle='rgba(52,211,153,.7)'; ctx.fillRect(barX,40+barMaxH-barH,barW,barH);
+  ctx.strokeStyle='rgba(52,211,153,.4)'; ctx.lineWidth=1;
+  ctx.strokeRect(barX,40,barW,barMaxH);
+  label(ctx,'U',barX+barW/2,40+barMaxH-barH-10,'#34d399',10);
+
+  // Labels
+  label(ctx,`+${Q2.toFixed(4)} C`,px1,H-22,'#60a5fa',10);
+  label(ctx,`−${Q2.toFixed(4)} C`,px2,H-22,'#f87171',10);
+  label(ctx,`V = ${V} V`,W/2,H-22,'#94a3b8',11);
+  label(ctx,`C = ${(C*1e6).toFixed(0)} μF`,W/2,H-8,'#64748b',10);
+  label(ctx,`U = ½CV² = ${U.toFixed(4)} J`,W/2,30,'#34d399',11);
+}
+
+/* ══════════════════════════════════════════════════════
+   CALCULADORAS
+══════════════════════════════════════════════════════ */
+function fmt(v){
+  if(v===0)return'0';
+  const a=Math.abs(v);
+  if(a>=0.001&&a<1e7)return v.toPrecision(5);
+  return v.toExponential(4);
+}
+function calcCP(){
+  const Q=parseFloat(document.getElementById('cpQ').value)*1e-6;
+  const r=parseFloat(document.getElementById('cpR').value);
+  if(!r||r<=0){document.getElementById('resCP').textContent='Erro: r deve ser > 0';return;}
+  const E=K*Math.abs(Q)/r**2;
+  document.getElementById('resCP').textContent=
+`E = k|Q|/r² = (9×10⁹ × ${Math.abs(Q).toExponential(2)}) / ${r}²
+E = ${fmt(E)} N/C = ${fmt(E)} V/m`;
+}
+function calcCU(){
+  const V=parseFloat(document.getElementById('cuV').value);
+  const d=parseFloat(document.getElementById('cuD').value);
+  if(!d||d<=0){document.getElementById('resCU').textContent='Erro: d deve ser > 0';return;}
+  document.getElementById('resCU').textContent=
+`E = V/d = ${V} / ${d} = ${fmt(V/d)} V/m`;
+}
+function calcFC(){
+  const q1=parseFloat(document.getElementById('fcq1').value)*1e-6;
+  const q2=parseFloat(document.getElementById('fcq2').value)*1e-6;
+  const r=parseFloat(document.getElementById('fcr').value);
+  const F=K*Math.abs(q1)*Math.abs(q2)/r**2;
+  const tipo=q1*q2>0?'Repulsiva':'Atrativa';
+  document.getElementById('resFC').textContent=
+`F = k|q₁||q₂|/r² = ${fmt(F)} N
+Tipo: ${tipo} (q₁·q₂ ${q1*q2>0?'> 0':'< 0'})`;
+}
+function calcFG(){
+  const r=parseFloat(document.getElementById('fgR').value)||1e-10;
+  const e=1.602e-19,me=9.109e-31,mp=1.673e-27,G=6.674e-11;
+  const Fe=K*e**2/r**2, Fg=G*me*mp/r**2;
+  document.getElementById('resFG').textContent=
+`F_elétrica = ${Fe.toExponential(3)} N
+F_gravitacional = ${Fg.toExponential(3)} N
+Razão = F_e/F_g = ${(Fe/Fg).toExponential(3)}`;
+}
+function calcPP(){
+  const Q=parseFloat(document.getElementById('ppQ').value)*1e-6;
+  const r=parseFloat(document.getElementById('ppR').value);
+  const V=K*Q/r;
+  document.getElementById('resPP').textContent=
+`V = kQ/r = (9×10⁹ × ${Q.toExponential(2)}) / ${r}
+V = ${fmt(V)} Volts`;
+}
+function calcTW(){
+  const q=parseFloat(document.getElementById('twQ').value)*1e-6;
+  const VA=parseFloat(document.getElementById('twVA').value);
+  const VB=parseFloat(document.getElementById('twVB').value);
+  const W=q*(VA-VB), dU=-W;
+  document.getElementById('resTW').textContent=
+`W = q(V_A − V_B) = ${q.toExponential(2)} × (${VA} − ${VB}) = ${fmt(W)} J
+ΔU = −W = ${fmt(dU)} J
+${W>0?'✓ Força elétrica favorece o movimento':'✗ Trabalho externo necessário'}`;
+}
+function calcCV(){
+  const q=parseFloat(document.getElementById('cvQ').value)*1e-6;
+  const m=parseFloat(document.getElementById('cvM').value);
+  const dV=parseFloat(document.getElementById('cvDV').value);
+  const U=Math.abs(q)*Math.abs(dV);
+  if(m<=0){document.getElementById('resCV').textContent='Erro: m deve ser > 0';return;}
+  const v=Math.sqrt(2*U/m);
+  document.getElementById('resCV').textContent=
+`v = √(2|q||ΔV|/m) = √(2 × ${U.toExponential(2)} / ${m.toExponential(2)})
+v = ${fmt(v)} m/s`;
+}
+function calcEP(){
+  const q1=parseFloat(document.getElementById('epQ1').value)*1e-6;
+  const q2=parseFloat(document.getElementById('epQ2').value)*1e-6;
+  const r=parseFloat(document.getElementById('epR').value);
+  const U=K*q1*q2/r;
+  document.getElementById('resEP').textContent=
+`U = k·q₁·q₂/r = ${fmt(U)} J
+${U>0?'Sistema repulsivo (U > 0): precisa-se de energia para aproximar':'Sistema atrativo (U < 0): libera energia ao aproximar'}`;
+}
+function calcCC(){
+  const C=parseFloat(document.getElementById('ccC').value)*1e-6;
+  const V=parseFloat(document.getElementById('ccV').value);
+  const U=0.5*C*V**2, Q=C*V;
+  document.getElementById('resCC').textContent=
+`U = ½CV² = ½ × ${(C*1e6).toFixed(0)}μF × ${V}² = ${fmt(U)} J = ${fmt(U*1000)} mJ
+Q = CV = ${fmt(Q)} C = ${fmt(Q*1e6)} μC`;
+}
+
+/* ══════════════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════════════ */
+function drawAll(pageId){
+  if(pageId==='campo'){
+    const act=document.querySelector('#campo .cpanel.active');
+    if(!act) return;
+    const id=act.id;
+    if(id.includes('pontual'))drawCampoPontual();
+    else if(id.includes('uniforme'))drawCampoUnif();
+    else if(id.includes('super'))drawCampoSuper();
+  }
+  if(pageId==='forca'){
+    const act=document.querySelector('#forca .cpanel.active');
+    if(!act)return;
+    if(act.id.includes('rep'))drawForcaRep();
+    else if(act.id.includes('atr'))drawForcaAtr();
+  }
+  if(pageId==='potencial'){
+    const act=document.querySelector('#potencial .cpanel.active');
+    if(!act)return;
+    if(act.id.includes('pontual'))drawPotPontual();
+    else if(act.id.includes('equip'))drawEquip();
+  }
+  if(pageId==='energia'){
+    const act=document.querySelector('#energia .cpanel.active');
+    if(!act)return;
+    if(act.id.includes('cap'))drawCapacitor();
+  }
+}
+function initApp(){
+  // Run KaTeX already triggered by onload in auto-render
+  // Draw initial canvases after short delay
+  setTimeout(()=>{
+    drawCampoPontual();
+    drawForcaRep();
+    drawPotPontual();
+    drawCapacitor();
+  },300);
+}
+window.addEventListener('resize',()=>{
+  const p=document.querySelector('.page.active');
+  if(p) setTimeout(()=>drawAll(p.id),100);
+});
+</script>
+</body>
+</html>
